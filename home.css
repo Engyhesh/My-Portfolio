@@ -316,7 +316,7 @@ body {
     .hero {
         flex-direction: column;
         align-items: center;
-        margin-top: 80px;
+        margin-top: 70px;
         gap: 10px;
     }
 
@@ -356,7 +356,7 @@ body {
         margin: 10px 0 0;
         justify-content: center;
         align-items: center;
-        margin-top: 50px;
+        margin-top: 40px;
     }
 
     .image img {
