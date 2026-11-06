@@ -21,6 +21,9 @@ body {
     margin-top: 60px;
 }
 
+
+
+
 .nav {
     background: rgba(255, 255, 255, 0.05);
     backdrop-filter: blur(2px);
@@ -42,13 +45,16 @@ body {
     color: white;
 }
 
-span {
-    color: #fa8161;
-}
-
 .nav nav a:hover {
     color: #fa8161;
 }
+
+
+
+.menu-container {
+    display: none;
+}
+
 
 .title {
     margin: 25px;
@@ -176,6 +182,12 @@ span {
 }
 
 
+.nav nav a.active {
+    color: #fa8161 !important;
+}
+
+
+
 
 /* ///////////////////////////////////////////////////////////////////////////////////////// */
 
@@ -185,46 +197,126 @@ span {
 
 @media screen and (max-width: 430px) {
 
+    
 
+    html, body {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+        overflow: hidden;
+    }
 
     body {
-        min-height: 100vh;
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
-
+        height: 100dvh;
         background-size: cover;
-        background-position: center top;
-        background-attachment: scroll;
+        background-position: center;
+        background-attachment: fixed;
     }
 
 
 
 
-    .nav {
-        width: 100%;
-        height: 60px;
-        padding: 0 10px;
-    }
 
-    .nav nav {
-        width: 100%;
-        justify-content: center;
-        gap: 20px;
-    }
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
 
-    .nav nav a {
-        font-size: 13px;
-        white-space: nowrap;
-    }
+.nav nav {
+    position: relative;
+    width: 100%;
+    height: 100%;
 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+
+
+.nav nav > a {
+    font-size: 11px;
+    white-space: nowrap;
+    color: white;
+    text-align: center;
+}
+
+
+
+.nav nav .mobile-hide {
+    display: none;
+}
+
+
+
+.nav nav > a.active {
+    color: #fa8161;
+}
+
+
+
+.menu-container {
+    display: flex;
+    position: absolute;
+    right: 5px;
+    align-items: center;
+}
+
+.hamburger {
+    display: flex;
+    background: transparent;
+    border: none;
+    color: #fa8161;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 145px;
+    padding: 18px;
+    flex-direction: column;
+    gap: 18px;
+
+    background: rgba(46, 43, 50, 0.96);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(250, 129, 97, 0.4);
+    border-radius: 12px;
+}
+
+.dropdown.active {
+    display: flex;
+}
+
+.dropdown a {
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.dropdown a:hover {
+    color: #fa8161;
+}
 
 
 
     .hero {
         flex-direction: column;
         align-items: center;
-        margin-top: 35px;
+        margin-top: 80px;
         gap: 10px;
     }
 
@@ -264,6 +356,7 @@ span {
         margin: 10px 0 0;
         justify-content: center;
         align-items: center;
+        margin-top: 50px;
     }
 
     .image img {
@@ -281,6 +374,7 @@ span {
         gap: 15px;
         margin: 20px 0 0;
         padding: 0 15px;
+        margin-top: 45px;
     }
 
     .btn a,
@@ -295,14 +389,18 @@ span {
 
     .icons {
         justify-content: center;
-        gap: 18px;
+        gap: 10px;
         margin: 25px 0 35px;
         font-size: 23px;
+        margin-top: 35px;
     }
 
     .icons a {
         margin: 0;
         padding: 8px;
     }
+
+
+    
 
 }

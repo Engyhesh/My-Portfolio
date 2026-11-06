@@ -12,16 +12,28 @@
 </head>
 <body>
     <div class="nav">
-            <nav>
-                <a href="./index.html"><span>Home</span></a>
-                <a href="./about.html">About Me</a>
-                <a href="./projects.html">Projects</a>
-                <a href="">Skills</a>
-                <a href="">Certifications</a>
-                <a href="">Hobbies</a>
-                <a href="">Contact</a>
-            </nav>
-        </div>
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./about.html" class="mobile-hide">About Me</a>
+            <a href="./projects.html" class="active">Projects</a>
+            <a href="">Skills</a>
+            <a href="">Certifications</a>
+            <a href="" class="mobile-hide">Hobbies</a>
+            <a href="" class="mobile-hide">Contact Me</a>
+
+            <div class="menu-container">
+                <button class="hamburger" id="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="dropdown" id="dropdown">
+                    <a href="./about.html">About Me</a>
+                    <a href="">Contact Me</a>
+                    <a href="">Hobbies</a>
+                </div>
+            </div>
+        </nav>
+    </div>
 
     <div class="main">
         <div class="firstSec">
@@ -40,5 +52,35 @@
         </div>
     </div>    
     
+
+            <script>
+        
+const hamburger = document.getElementById("hamburger");
+const dropdown = document.getElementById("dropdown");
+
+hamburger.addEventListener("click", () => {
+
+    dropdown.classList.toggle("active");
+
+    const icon = hamburger.querySelector("i");
+
+    if (dropdown.classList.contains("active")) {
+        icon.classList.replace("fa-bars", "fa-xmark");
+    } else {
+        icon.classList.replace("fa-xmark", "fa-bars");
+    }
+
+});
+
+dropdown.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        dropdown.classList.remove("active");
+
+        const icon = hamburger.querySelector("i");
+        icon.classList.replace("fa-xmark", "fa-bars");
+    });
+});
+
+    </script>
 </body>
 </html>

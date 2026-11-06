@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My Projects</title>
+    <title>WordPress Projects</title>
     <link rel="stylesheet" href="wordpress.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,17 +12,28 @@
 </head>
 <body>
     <div class="nav">
-            <nav>
-                <a href="./index.html"><span>Home</span></a>
-                <a href="./about.html">About Me</a>
-                <a href="./projects.html">Projects</a>
-                <a href="">Skills</a>
-                <a href="">Certifications</a>
-                <a href="">Hobbies</a>
-                <a href="">Contact</a>
-            </nav>
-        </div>
+        <nav>
+            <a href="./index.html">Home</a>
+            <a href="./about.html" class="mobile-hide">About Me</a>
+            <a href="./projects.html" class="active">Projects</a>
+            <a href="">Skills</a>
+            <a href="">Certifications</a>
+            <a href="" class="mobile-hide">Hobbies</a>
+            <a href="" class="mobile-hide">Contact Me</a>
 
+            <div class="menu-container">
+                <button class="hamburger" id="hamburger">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <div class="dropdown" id="dropdown">
+                    <a href="./about.html">About Me</a>
+                    <a href="">Contact Me</a>
+                    <a href="">Hobbies</a>
+                </div>
+            </div>
+        </nav>
+    </div>
 
 <section class="wordpress-projects">
 
@@ -30,21 +41,10 @@
 
     <div class="project-cards">
 
-        <div class="project-card">
-            <button onclick="showProject('skinglow')">SkinGlow</button>
-        </div>
-
-        <div class="project-card">
-            <button>Project 2</button>
-        </div>
-
-        <div class="project-card">
-            <button>Project 3</button>
-        </div>
-
-        <div class="project-card">
-            <button>Project 4</button>
-        </div>
+        <a href="#" class="project-card" onclick="showProject('skinglow')">SkinGlow</a>
+        <a href="#" class="project-card">Project 2</a>
+        <a href="#" class="project-card">Project 3</a>
+        <a href="#" class="project-card">Project 4</a>
 
     </div>
 
@@ -111,6 +111,34 @@
 
 
 
-    
+        <script>
+        
+        const hamburger = document.getElementById("hamburger");
+        const dropdown = document.getElementById("dropdown");
+
+        hamburger.addEventListener("click", () => {
+
+            dropdown.classList.toggle("active");
+
+            const icon = hamburger.querySelector("i");
+
+            if (dropdown.classList.contains("active")) {
+                icon.classList.replace("fa-bars", "fa-xmark");
+            } else {
+                icon.classList.replace("fa-xmark", "fa-bars");
+            }
+
+        });
+
+        dropdown.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                dropdown.classList.remove("active");
+
+                const icon = hamburger.querySelector("i");
+                icon.classList.replace("fa-xmark", "fa-bars");
+            });
+        });
+
+    </script>
 </body>
 </html>
