@@ -3,57 +3,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>My Projects</title>
+    <title>My Portfolio</title>
     <link rel="stylesheet" href="projects.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="nav">
-        <nav>
-            <a href="./index.html">Home</a>
-            <a href="./about.html" class="mobile-hide">About Me</a>
-            <a href="./projects.html" class="active">Projects</a>
+    <div >
+            <nav class="nav">
+            <div class="logo">
+                <a class="brand" href="./index.html" aria-label="Engy Hesham home">EH<span>.</span></a>
+            </div>
+            <div class="links">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" class="mobile-hide " >About Me</a>
+            <a href="./projects.html" class="active">What I Do</a>
             <a href="">Skills</a>
             <a href="">Certifications</a>
             <a href="" class="mobile-hide">Hobbies</a>
             <a href="" class="mobile-hide">Contact Me</a>
-
-            <div class="menu-container">
-                <button class="hamburger" id="hamburger">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-
-                <div class="dropdown" id="dropdown">
-                    <a href="./about.html">About Me</a>
-                    <a href="">Contact Me</a>
-                    <a href="">Hobbies</a>
-                </div>
             </div>
+
+        <div class="menu-container">
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        <div class="dropdown" id="dropdown">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" >About Me</a>
+            <a href="./projects.html" class="active">What I Do</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./hobbies.html">Hobbies</a>
+            <a href="./contact.html">Contact Me</a>
+        </div>
+    </div>
         </nav>
     </div>
 
-    <div class="main">
-        <div class="firstSec">
-            <div class="projTitle">
-                <h1>My Skills & Services</h1>
-                <p>Discover what I do, what I create, and how I combine design and technology to build something unique.</p>
-            </div>
-        <div class="categories">
-        <div class="category">
-            <a href="./wordpress.html"><video src="./images/Untitled design4 - Trim.mp4" autoplay muted  playsinline></video></a>
-            <a href=""><video src="./images/Untitled design5 - Trim.mp4" autoplay muted  playsinline></video></a>
-            <a href=""><video src="./images/Untitled design6 - Trim.mp4" autoplay muted  playsinline></video></a>
-        </div>
-</div>
-            </div>
-        </div>
-    </div>    
-    
+    <main class="projects-page">
+        <section class="page-heading">
+            <p class="section-kicker">MY SKILLS & SERVICES</p>
+            <h1>Where design meets <span>technology.</span></h1>
+            <p class="heading-description">A combination of creative thinking and technical skills to turn ideas into useful, engaging digital experiences.</p>
+        </section>
 
-            <script>
+        <section class="service-grid" aria-label="My areas of work">
+            <article class="service-card featured-card">
+                <a class="media-link" href="./wordpress.html" aria-label="Explore WordPress design">
+                    <video src="./images/Untitled design4 - Trim.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                    <span class="media-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                </a>
+                <div class="card-copy">
+                    <div class="card-number">01 / WEBSITE BUILDING</div>
+                    <h2>WordPress Design</h2>
+                    <p>Responsive, easy-to-use websites built with WordPress, Elementor, WPBakery, and WooCommerce.</p>
+                    <a class="text-link" href="./wordpress.html">Explore WordPress work <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="media-link media-static">
+                    <video src="./images/Untitled design5 - Trim.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="card-copy">
+                    <div class="card-number">02 / WEB DEVELOPMENT</div>
+                    <h2>Front-End Development</h2>
+                    <p>Clean, responsive interfaces using HTML, CSS, JavaScript, and React, with a focus on usability.</p>
+                    <a class="text-link" href="./wordpress.html">Explore Front-End work <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="media-link media-static">
+                    <video src="./images/Untitled design6 - Trim.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                </div>
+                <div class="card-copy">
+                    <div class="card-number">03 / USER EXPERIENCE</div>
+                    <h2>UI/UX Design</h2>
+                    <p>User-focused design starting with understanding needs, then moving through wireframes and visual design in Figma.</p>
+                    <a class="text-link" href="./wordpress.html">Explore UX\UI work <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </article>
+        </section>
+
+        <section class="closing-note">
+            <span class="closing-mark">✳</span>
+            <div>
+                <h2>Have an idea in mind?</h2>
+                <p>I’m always interested in learning, creating, and taking on new challenges.</p>
+            </div>
+            <a href="https://www.linkedin.com/in/engy-hesham762/" target="_blank" rel="noopener noreferrer">Let’s connect <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </section>
+    </main>
+
+        <script>
         
 const hamburger = document.getElementById("hamburger");
 const dropdown = document.getElementById("dropdown");
