@@ -14,8 +14,12 @@
 <body>
     <div class="home">
 
-    <div class="nav">
-        <nav>
+    <div >
+        <nav class="nav">
+            <div class="logo">
+                <a class="brand" href="./index.html" aria-label="Engy Hesham home">EH<span>.</span></a>
+            </div>
+            <div class="links">
             <a href="./index.html" class="active">Home</a>
             <a href="./about.html" class="mobile-hide">About Me</a>
             <a href="./projects.html">Projects</a>
@@ -23,50 +27,53 @@
             <a href="">Certifications</a>
             <a href="" class="mobile-hide">Hobbies</a>
             <a href="" class="mobile-hide">Contact Me</a>
-
-            <div class="menu-container">
-                <button class="hamburger" id="hamburger">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-
-                <div class="dropdown" id="dropdown">
-                    <a href="./about.html">About Me</a>
-                    <a href="">Contact Me</a>
-                    <a href="">Hobbies</a>
-                </div>
             </div>
+
+        <div class="menu-container">
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        <div class="dropdown" id="dropdown">
+            <a href="./index.html" class="active">Home</a>
+            <a href="./about.html">About Me</a>
+            <a href="./projects.html">Projects</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./hobbies.html">Hobbies</a>
+            <a href="./contact.html">Contact Me</a>
+        </div>
+    </div>
         </nav>
     </div>
 
         <div class="hero">
             <div class="title">
-                <h4>Hi , I'm </h4>
+                <h4>Hi , I'm <span class="eyebrow-line"></span></h4>
                 <h1>ENGY HESHAM</h1>
-                <p>Wordpress Designer . Front-End Developer . UI/UX Designer</p>
+                <p>Wordpress Designer <span>.</span> Front-End Developer <span>.</span> UI/UX Designer</p>
             </div>
-            <div class="image">
-                <img src="./images/upscalemedia-transformed.png"
-                    alt="My Profile"
-                    width="540"
-                    height="540"
-                    fetchpriority="high">
+            <div class="hero-visual">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="visual-glow"></div>
+                <img src="./images/upscalemedia-transformed.png" alt="Portrait of Engy Hesham" width="540" height="540" fetchpriority="high">
             </div>
         </div>
 
         <div class="btn">
-            <a href="./projects.html" target="_blank">View My Work</a>
+            <a href="./projects.html" target="_blank">Explore my work <i class="fa-solid fa-arrow-right"></i></a>
             <div class="secBtn">
-                <a href="./files/WORDPRESS UX UI DESIGNER.pdf" target="_blank" download>Download Resume</a>
+                <a href="./files/WORDPRESS UX UI DESIGNER.pdf" target="_blank" download>View my resume <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
             </div>
         </div>
 
         <div class="icons">
-            <a href="https://www.linkedin.com/in/engy-hesham762/" target="_blank">
-                <i class="fa-brands fa-linkedin-in" style="color: #fa8161;"></i>
-            </a>
-            <a href="https://github.com/Engyhesh" target="_blank">
-                <i class="fa-brands fa-github" style="color: #fa8161;"></i>
-            </a>
+            <div class="social-links" aria-label="Social links">
+                    <a href="https://www.linkedin.com/in/engy-hesham762/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/Engyhesh" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <span class="social-note">Let’s connect</span>
+            </div>
         </div>
     </div>
 

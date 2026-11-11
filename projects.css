@@ -105,6 +105,10 @@ span{
     color: #fa8161 !important;
 }
 
+.menu-container {
+    display: none;
+}
+
 
 @media screen and (max-width: 430px) {
 
