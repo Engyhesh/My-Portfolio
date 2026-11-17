@@ -332,7 +332,7 @@ span {
 
 
 @media (max-width: 768px) {
-   .nav {
+.nav {
     position: sticky;
     top: 10px;
     width: calc(100% - 30px);

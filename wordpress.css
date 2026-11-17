@@ -18,11 +18,116 @@ body {
     background-repeat: no-repeat;
 }
 
+
+
+.nav {
+    width: calc(100% - 80px);
+    height: 75px;
+    margin: 30px auto;
+
+    padding: 0 35px;
+    display: flex;
+    
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+
+    position: relative;
+    z-index: 100;
+}
+
+
+.logo .brand {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+    text-decoration: none;
+}
+
+span {
+    color: #fa8161;
+}
+
+.eyebrow-line {
+    display: inline-block;
+    width: 34px;
+    height: 1px;
+    background: #fa8161;
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.links a {
+    position: relative;
+    text-decoration: none;
+    color: #c9c6cb;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s ease;
+    padding: 8px 0;
+}
+
+.links a:hover {
+    color: #fa8161;
+}
+
+
+.links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #fa8161;
+    transition: width 0.3s ease;
+    border-radius: 5px;
+}
+
+.links a:hover::after,
+.links a.active::after {
+    width: 100%;
+}
+
+.links a.active {
+    color: #fa8161;
+}
+
+.menu-container {
+    display: none;
+}
+
+.hamburger {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+
+/* //////////////////////////////////////////////////////////////////////////// */
+
 .intro-section {
     width: 86%;
     max-width: 1200px;
-    min-height: 570px;
-    margin: 70px auto 100px;
+    min-height: 170px;
+    margin:  70px;
+    padding-left: 20px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
@@ -757,10 +862,92 @@ body {
 }
 
 @media (max-width: 700px) {
+
+    .nav {
+    position: sticky;
+    top: 10px;
+    width: calc(100% - 30px);
+    height: 60px;
+    margin: 10px auto 0;
+    padding: 0 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo .brand {
+    font-size: 24px;
+}
+
+.links {
+    display: none;
+}
+
+.menu-container {
+    display: block;
+    position: relative;
+}
+
+.hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: transparent;
+    border: none;
+    color: #fa8161;
+    cursor: pointer;
+}
+
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 210px;
+    padding: 10px;
+    background: rgba(37, 34, 43, 0.97);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    z-index: 200;
+    box-sizing: border-box;
+}
+
+.dropdown.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown a {
+    text-decoration: none;
+    color: #c9c6cb;
+    padding: 13px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.dropdown a:hover {
+    color: #fa8161;
+    background: rgba(250,129,97,0.08);
+}
+
+.dropdown a.active {
+    color: #fa8161;
+    background: rgba(250,129,97,0.12);
+    font-weight: 700;
+}
+
     .intro-section {
         width: 88%;
         min-height: auto;
-        margin: 45px auto 65px;
+        margin: 50px auto 65px;
+        padding-right: 10px;
         grid-template-columns: 1fr;
         gap: 25px;
     }

@@ -15,6 +15,36 @@
 <body>
 
     <main>
+         <nav class="nav">
+            <div class="logo">
+                <a class="brand" href="./index.html" aria-label="Engy Hesham home">EH<span>.</span></a>
+            </div>
+            <div class="links">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" class="mobile-hide " >About Me</a>
+            <a href="./projects.html" class="active">What I Do</a>
+            <a href="">Skills</a>
+            <a href="">Certifications</a>
+            <a href="" class="mobile-hide">Hobbies</a>
+            <a href="" class="mobile-hide">Contact Me</a>
+            </div>
+
+        <div class="menu-container">
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        <div class="dropdown" id="dropdown">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" >About Me</a>
+            <a href="./projects.html" class="active">What I Do</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./hobbies.html">Hobbies</a>
+            <a href="./contact.html">Contact Me</a>
+        </div>
+    </div>
+        </nav>
         <section class="intro-section">
             <div class="intro-copy">
                 <p class="section-kicker"><span class="eyebrow-line"></span> MY WORK & CREATIONS</p>
@@ -417,5 +447,34 @@
     </footer>
 
     <script src="wordpress.js"></script>
+            <script>
+        
+const hamburger = document.getElementById("hamburger");
+const dropdown = document.getElementById("dropdown");
+
+hamburger.addEventListener("click", () => {
+
+    dropdown.classList.toggle("active");
+
+    const icon = hamburger.querySelector("i");
+
+    if (dropdown.classList.contains("active")) {
+        icon.classList.replace("fa-bars", "fa-xmark");
+    } else {
+        icon.classList.replace("fa-xmark", "fa-bars");
+    }
+
+});
+
+dropdown.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        dropdown.classList.remove("active");
+
+        const icon = hamburger.querySelector("i");
+        icon.classList.replace("fa-xmark", "fa-bars");
+    });
+});
+
+    </script>
 </body>
 </html>
