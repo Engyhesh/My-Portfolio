@@ -1,54 +1,56 @@
 
-const featuredProject = document.querySelector(".featured-project");
-const detailsSection = document.getElementById("projectDetails");
-const detailsToggle = document.getElementById("detailsToggle");
+const detailsToggles = document.querySelectorAll(".details-toggle");
+const projectModals = document.querySelectorAll(".project-modal");
 
-if (featuredProject && detailsSection && detailsToggle) {
-    function toggleProjectDetails() {
-        const isOpening = detailsSection.hidden;
+function openModal(modal) {
+    if (!modal) return;
 
-        detailsSection.hidden = !isOpening;
-
-        featuredProject.setAttribute("aria-expanded", isOpening);
-        detailsToggle.setAttribute("aria-expanded", isOpening);
-
-        detailsToggle.classList.toggle("active", isOpening);
-
-        detailsToggle.innerHTML = isOpening
-            ? 'Show Less Details <i class="fa-solid fa-arrow-up"></i>'
-            : 'Show More Details <i class="fa-solid fa-arrow-down"></i>';
-
-        if (isOpening) {
-            setTimeout(() => {
-                detailsSection.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            }, 100);
-        }
-    }
-
-    featuredProject.addEventListener("click", event => {
-        if (event.target.closest("a, button")) {
-            return;
-        }
-
-        toggleProjectDetails();
-    });
-
-    detailsToggle.addEventListener("click", event => {
-        event.stopPropagation();
-        toggleProjectDetails();
-    });
-
-    featuredProject.addEventListener("keydown", event => {
-        if (event.target !== featuredProject) {
-            return;
-        }
-
-        if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            toggleProjectDetails();
-        }
-    });
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
 }
+
+function closeModal(modal) {
+    if (!modal) return;
+
+    modal.hidden = true;
+
+    const anyModalOpen = Array.from(projectModals).some(
+        currentModal => !currentModal.hidden
+    );
+
+    if (!anyModalOpen) {
+        document.body.style.overflow = "";
+    }
+}
+
+detailsToggles.forEach(button => {
+    button.addEventListener("click", function () {
+        const modalId = this.dataset.modal;
+        const modal = document.getElementById(modalId);
+
+        openModal(modal);
+    });
+});
+
+projectModals.forEach(modal => {
+    const modalClose = modal.querySelector(".modal-close");
+    const modalOverlay = modal.querySelector(".modal-overlay");
+
+    modalClose.addEventListener("click", function () {
+        closeModal(modal);
+    });
+
+    modalOverlay.addEventListener("click", function () {
+        closeModal(modal);
+    });
+});
+
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+        projectModals.forEach(modal => {
+            if (!modal.hidden) {
+                closeModal(modal);
+            }
+        });
+    }
+});
