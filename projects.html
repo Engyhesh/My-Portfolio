@@ -54,8 +54,8 @@
 
         <section class="service-grid" aria-label="My areas of work">
             <article class="service-card featured-card">
-                <a class="media-link" href="./wordpress.html" aria-label="Explore WordPress design">
-                    <video src="./images/Untitled design4 - Trim.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                <a class="media-link" href="./wordpress.html" aria-label="Explore WordPress design"> 
+                <video src="./images/Untitled design4 - Trim.mp4" autoplay muted loop playsinline preload="auto"></video>
                     <span class="media-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </a>
                 <div class="card-copy">
@@ -68,7 +68,7 @@
 
             <article class="service-card">
                 <div class="media-link media-static">
-                    <video src="./images/Untitled design5 - Trim.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                <video src="./images/Untitled design5 - Trim.mp4" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="card-copy">
                     <div class="card-number">02 / WEB DEVELOPMENT</div>
@@ -79,8 +79,8 @@
             </article>
 
             <article class="service-card">
-                <div class="media-link media-static">
-                    <video src="./images/Untitled design6 - Trim.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                <div class="media-link media-static">    
+                <video src="./images/Untitled design6 - Trim.mp4" autoplay muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="card-copy">
                     <div class="card-number">03 / USER EXPERIENCE</div>
@@ -128,6 +128,19 @@ dropdown.querySelectorAll("a").forEach(link => {
         icon.classList.replace("fa-xmark", "fa-bars");
     });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+    const videos = document.querySelectorAll(".service-card video");
+
+    videos.forEach(video => {
+        video.muted = true;
+        video.defaultMuted = true;
+        video.playsInline = true;
+
+        video.play().catch(() => {});
+    });
+});
+
 
     </script>
 </body>

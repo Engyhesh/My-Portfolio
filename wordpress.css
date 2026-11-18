@@ -125,13 +125,13 @@ span {
 .intro-section {
     width: 86%;
     max-width: 1200px;
-    min-height: 170px;
     margin:  70px;
     padding-left: 20px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: 60px;
+    margin-top: -10px;
 }
 
 .section-kicker {
@@ -310,15 +310,14 @@ span {
     color: white;
 }
 
-.art-number {
-    position: absolute;
-    top: 10px;
-    right: 15px;
-    color: rgba(250, 129, 97, 0.4);
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 60px;
-    font-weight: 700;
+.forsa-preview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
+
+
 
 @keyframes float {
     0%, 100% {
@@ -422,6 +421,7 @@ span {
     border: 1px solid rgba(250, 129, 97, 0.35);
     border-radius: 10px;
     background: #201e24;
+    isolation: isolate;
 }
 
 .video-frame video {
@@ -431,6 +431,7 @@ span {
     object-fit: cover;
     border-radius: 6px;
 }
+
 
 .featured-info {
     min-width: 0;
@@ -767,7 +768,7 @@ span {
 .modal-content .screenshot figcaption span {
     color: #fa8161;
 }
-
+/* 
 .more-projects {
     padding: 20px 0 100px;
 }
@@ -834,7 +835,7 @@ span {
     color: #aaa4af;
     font-size: 8px;
     letter-spacing: 1px;
-}
+} */
 
 .page-footer {
     min-height: 75px;

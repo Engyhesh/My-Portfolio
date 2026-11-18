@@ -7,7 +7,7 @@
 body {
     color: white;
     font-size: 16px;
-    height: 100vh;
+    height: 200vh;
     overflow: hidden;
     font-family: 'DM Sans', sans-serif;
 }
@@ -192,6 +192,7 @@ span {
     filter: drop-shadow(0 22px 35px rgba(0,0,0,.32))
             drop-shadow(0 0 24px rgba(250,129,97,.13));
     animation: float 6s ease-in-out infinite;
+    margin-top: 10px;
 }
 
 .visual-glow {
