@@ -23,25 +23,22 @@ body {
 
 
 .nav {
+    position: fixed;
+    top: 30px;
+    left: 40px;
     width: calc(100% - 80px);
     height: 75px;
-    margin: 30px auto;
-
+    margin: 0;
     padding: 0 35px;
     display: flex;
-    
     align-items: center;
     justify-content: space-between;
-
     background: rgba(255, 255, 255, 0.045);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 16px;
-
-    position: relative;
-    z-index: 100;
+    z-index: 1000;
 }
 
 
@@ -123,9 +120,11 @@ span {
 
 /* ///////////////////////////////////////////////////////////////////////////////*/
 
-.projects-page { width: min(1200px, 86%); 
+.projects-page {
+    width: min(1200px, 86%); 
     margin: 0 auto; 
     padding: 78px 0 80px; 
+    padding-top: 190px;
 }
 
 .page-heading { 
@@ -333,16 +332,23 @@ span {
 
 @media (max-width: 768px) {
 .nav {
-    position: sticky;
+    position: fixed;
     top: 10px;
-    width: calc(100% - 30px);
+    left: 15px;
+    right: 15px;
+    width: auto;
     height: 60px;
-    margin: 10px auto 0;
+    margin: 0;
     padding: 0 18px;
     border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .logo .brand {
@@ -415,6 +421,7 @@ span {
         width: calc(100% - 36px);
         max-width: 100%;
         padding: 40px 0 50px;
+        margin-top: 90px;
     }
 
     .page-heading {
@@ -484,14 +491,24 @@ span {
 
 @media (max-width: 480px) {
     .nav {
-        position: sticky;
-        top: 10px;
-        width: calc(100% - 30px);
-        height: 60px;
-        margin: 10px auto 0;
-        padding: 0 18px;
-        border-radius: 12px;
-    }
+    position: fixed;
+    top: 10px;
+    left: 15px;
+    right: 15px;
+    width: auto;
+    height: 60px;
+    margin: 0;
+    padding: 0 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
 
     .logo .brand {
         font-size: 24px;
