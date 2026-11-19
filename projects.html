@@ -55,7 +55,9 @@
         <section class="service-grid" aria-label="My areas of work">
             <article class="service-card featured-card">
                 <a class="media-link" href="./wordpress.html" aria-label="Explore WordPress design"> 
-                <video src="./images/Untitled design4 - Trim.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <video autoplay muted loop playsinline webkit-playsinline preload="auto">
+                    <source src="./images/Untitled design4 - Trim.mp4" type="video/mp4">
+                </video>
                     <span class="media-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
                 </a>
                 <div class="card-copy">
@@ -68,7 +70,9 @@
 
             <article class="service-card">
                 <div class="media-link media-static">
-                <video src="./images/Untitled design5 - Trim.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <video autoplay muted loop playsinline webkit-playsinline preload="auto">
+                    <source src="./images/Untitled design5 - Trim.mp4" type="video/mp4">
+                </video>
                 </div>
                 <div class="card-copy">
                     <div class="card-number">02 / WEB DEVELOPMENT</div>
@@ -80,7 +84,9 @@
 
             <article class="service-card">
                 <div class="media-link media-static">    
-                <video src="./images/Untitled design6 - Trim.mp4" autoplay muted loop playsinline preload="auto"></video>
+                <video autoplay muted loop playsinline webkit-playsinline preload="auto">
+                    <source src="./images/Untitled design6 - Trim.mp4" type="video/mp4">
+                </video>
                 </div>
                 <div class="card-copy">
                     <div class="card-number">03 / USER EXPERIENCE</div>
@@ -102,12 +108,10 @@
     </main>
 
         <script>
-        
 const hamburger = document.getElementById("hamburger");
 const dropdown = document.getElementById("dropdown");
 
 hamburger.addEventListener("click", () => {
-
     dropdown.classList.toggle("active");
 
     const icon = hamburger.querySelector("i");
@@ -117,7 +121,6 @@ hamburger.addEventListener("click", () => {
     } else {
         icon.classList.replace("fa-xmark", "fa-bars");
     }
-
 });
 
 dropdown.querySelectorAll("a").forEach(link => {
@@ -129,19 +132,45 @@ dropdown.querySelectorAll("a").forEach(link => {
     });
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-    const videos = document.querySelectorAll(".service-card video");
+const videos = document.querySelectorAll(".service-card video");
 
-    videos.forEach(video => {
-        video.muted = true;
-        video.defaultMuted = true;
-        video.playsInline = true;
+videos.forEach(video => {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.autoplay = true;
+    video.loop = true;
+    video.playsInline = true;
 
+    video.setAttribute("muted", "");
+    video.setAttribute("autoplay", "");
+    video.setAttribute("loop", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    const playVideo = () => {
         video.play().catch(() => {});
+    };
+
+    if (video.readyState >= 2) {
+        playVideo();
+    } else {
+        video.addEventListener("loadeddata", playVideo, { once: true });
+    }
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                playVideo();
+            } else {
+                video.pause();
+            }
+        });
+    }, {
+        threshold: 0.1
     });
+
+    observer.observe(video);
 });
-
-
-    </script>
+</script>
 </body>
 </html>
