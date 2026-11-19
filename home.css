@@ -494,6 +494,7 @@ span {
     .btn {
         flex-wrap: wrap;
         justify-content: center;
+        padding-top: 20px;
         gap: 15px;
         margin: 10px 25px 0;
     }
