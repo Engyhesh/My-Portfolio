@@ -7,9 +7,10 @@
 body {
     color: white;
     font-size: 16px;
-    height: 200vh;
-    overflow: hidden;
+    min-height: 100vh;
     font-family: 'DM Sans', sans-serif;
+    background: #211f26;
+    overflow-x: hidden;
 }
 
 .hero {
@@ -129,7 +130,6 @@ span {
     min-height: 100vh;
     position: relative;
     overflow: hidden;
-
     background:
         radial-gradient(
             ellipse at 78% 45%,
@@ -329,16 +329,25 @@ span {
 
 @media screen and (max-width: 600px) {
 
+    html {
+        min-height: 100%;
+        background: #211f26;
+    }
+
     body {
-        height: auto;
+        width: 100%;
         min-height: 100vh;
+        height: auto;
         overflow-x: hidden;
         overflow-y: auto;
+        background: #211f26;
         font-size: 14px;
     }
 
     .home {
+        min-height: 100vh;
         min-height: 100svh;
+        width: 100%;
         overflow: hidden;
         padding-bottom: 40px;
     }
