@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="frontend.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main>
+        <nav class="nav">
+            <div class="logo">
+                <a class="brand" href="./index.html" aria-label="Engy Hesham home">EH<span>.</span></a>
+            </div>
+            <div class="links">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" class="mobile-hide " >About Me</a>
+            <a href="./projects.html" class="active">What I Do</a>
+            <a href="">Skills</a>
+            <a href="">Certifications</a>
+            <a href="" class="mobile-hide">Hobbies</a>
+            <a href="" class="mobile-hide">Contact Me</a>
+            </div>
+
+        <div class="menu-container">
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        <div class="dropdown" id="dropdown">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" >About Me</a>
+            <a href="./projects.html" class="active">What I Do</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./hobbies.html">Hobbies</a>
+            <a href="./contact.html">Contact Me</a>
+        </div>
+    </div>
+        </nav>
+
+<!-- //////////////////////////////////////////////////////////////////////////////////////////////// -->
+
+
+        <section class="intro-section">
+    <div class="intro-copy">
+        <p class="section-kicker">
+            <span class="eyebrow-line"></span>
+            MY WORK & CREATIONS
+        </p>
+
+        <h1>Front-End<br><span>Projects.</span></h1>
+
+        <p class="intro-text">
+            A collection of interactive and responsive web experiences, built with clean code, modern technologies, and a focus on performance, usability, and thoughtful design.
+        </p>
+
+        <a class="scroll-link" href="#featured">
+            <span class="scroll-icon">
+                <i class="fa-solid fa-arrow-down"></i>
+            </span>
+            EXPLORE MY WORK
+        </a>
+    </div>
+
+    <div class="intro-art" aria-label="Front-End development project showcase">
+        <div class="art-glow"></div>
+
+        <div class="art-window window-back">
+            <div class="window-bar">
+                <i></i><i></i><i></i>
+                <span>developer.js</span>
+            </div>
+
+            <div class="mock-site">
+                <img
+                    src="./images/dokan.png"
+                    alt="Front-End project preview"
+                    class="forsa-preview"
+                >
+            </div>
+        </div>
+
+        <div class="art-window window-front">
+            <div class="window-bar">
+                <i></i><i></i><i></i>
+                <span>mywebsite.com</span>
+            </div>
+
+            <div class="mock-site">
+                <img
+                    src="./images/cenima1.png"
+                    alt="Responsive website preview"
+                    class="skinglow-preview"
+                >
+            </div>
+        </div>
+
+        <div class="floating-label">
+            <i class="fa-solid fa-code"></i>
+            <span>Front-End<br><b>Web Development</b></span>
+        </div>
+    </div>
+</section>
+
+<!--////////////////////////////////////////////////////////////////////////////////////////////////////////  -->
+
+
+        <section class="featured-section" id="featured">
+            <div class="section-heading-row">
+                <div>
+                    <p class="section-kicker"><span class="eyebrow-line"></span> SELECTED WORK</p>
+                    <h2>Featured <span>Project</span></h2>
+                </div>
+                <p class="section-index">01 <span>/</span> 04</p>
+            </div>
+
+
+<article class="featured-project" tabindex="0">
+    <div class="featured-visual">
+        <div class="visual-topline">
+            <span>01 — CINEMA BOOKING WEBSITE</span>
+            <span>2025</span>
+        </div>
+
+        <div class="img-frame">
+            <img src="./images/home page.png" alt="">
+        </div>
+
+        <div class="visual-bottomline">
+            <span>EXPLORE · SELECT · BOOK</span>
+            <span>STAR VIEW / 001</span>
+        </div>
+    </div>
+
+    <div class="featured-info">
+        <p class="project-kicker">HTML <span>•</span> CSS <span>•</span> JAVASCRIPT</p>
+
+        <h3>Star View Cinema<span>.</span></h3>
+
+        <h4>Online Cinema<br>Booking Website</h4>
+
+        <p class="project-summary">An interactive cinema booking experience where users can explore movies, view details, choose showtimes and seats, order food and drinks, and complete their ticket reservations.</p>
+
+        <div class="project-meta">
+            <div>
+                <span>ROLE</span>
+                <b>Front-End Developer</b>
+            </div>
+
+            <div>
+                <span>TEAM</span>
+                <b>6 Members</b>
+            </div>
+
+            <div>
+                <span>FOCUS</span>
+                <b>Food & Drinks · Offers</b>
+            </div>
+        </div>
+
+        <a class="project-button" href="https://starviewcinema.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Visit Live Website
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+
+        <button class="details-toggle" type="button" data-modal="projectModal">
+            Show More Details
+            <i class="fa-solid fa-arrow-down"></i>
+        </button>
+    </div>
+</article>
+
+
+
+<article class="featured-project" tabindex="0">
+    <div class="featured-visual">
+        <div class="visual-topline">
+            <span>02 — SIGN IN FORM</span>
+            <span>2026</span>
+        </div>
+
+        <div class="img-frame">
+            <img src="./images/sign in.png" alt="Sign In Form">
+        </div>
+
+        <div class="visual-bottomline">
+            <span>VALIDATION · SECURITY · INTERACTION</span>
+            <span>SIGN IN / 002</span>
+        </div>
+    </div>
+
+    <div class="featured-info">
+        <p class="project-kicker">HTML <span>•</span> CSS <span>•</span> JAVASCRIPT</p>
+
+        <h3>Sign In Form<span>.</span></h3>
+
+        <h4>Interactive Sign In<br>Form with Validation</h4>
+
+        <p class="project-summary">An interactive sign-in form built with HTML, CSS, and JavaScript, featuring input validation for full name, email, phone number, and password, along with show/hide password functionality and a success message upon submission.</p>
+
+        <div class="project-meta">
+            <div>
+                <span>ROLE</span>
+                <b>Front-End Developer</b>
+            </div>
+
+            <div>
+                <span>PLATFORM</span>
+                <b>Web Application</b>
+            </div>
+
+            <div>
+                <span>FOCUS</span>
+                <b>Form Validation & UI</b>
+            </div>
+        </div>
+
+        <a class="project-button" href="https://sign-in-form-snowy.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Visit Live Website
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+
+        <button class="details-toggle" type="button" data-modal="forsaModal">
+            Show More Details
+            <i class="fa-solid fa-arrow-down"></i>
+        </button>
+    </div>
+</article>
+
+        </section>
+
+        <!-- <section class="more-projects">
+            <div class="section-heading-row">
+                <div>
+                    <p class="section-kicker"><span class="eyebrow-line"></span> MORE TO COME</p>
+                    <h2>Other <span>Projects</span></h2>
+                </div>
+                <p class="more-note">Always learning.<br>Always creating.</p>
+            </div>
+
+            <div class="coming-grid">
+                <article class="coming-card">
+                    <span class="coming-number">02</span>
+                    <div>
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <h3>Coming Soon</h3>
+                        <p>New website project</p>
+                    </div>
+                    <span class="coming-status">IN PROGRESS</span>
+                </article>
+
+                <article class="coming-card">
+                    <span class="coming-number">03</span>
+                    <div>
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <h3>Coming Soon</h3>
+                        <p>New website project</p>
+                    </div>
+                    <span class="coming-status">IN PROGRESS</span>
+                </article>
+
+                <article class="coming-card">
+                    <span class="coming-number">04</span>
+                    <div>
+                        <i class="fa-solid fa-layer-group"></i>
+                        <h3>Coming Soon</h3>
+                        <p>New website project</p>
+                    </div>
+                    <span class="coming-status">IN PROGRESS</span>
+                </article>
+            </div>
+        </section> -->
+    </main>
+
+    <div class="project-modal" id="projectModal" hidden>
+        <div class="modal-overlay" id="modalOverlay"></div>
+
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+<div class="modal-content">
+    <div class="about-project-heading">
+        <p class="section-kicker"><span class="eyebrow-line"></span> BEHIND THE PROJECT</p>
+        <h2>From movie<br>selection to <span>booking.</span></h2>
+        <p>Star View Cinema is a collaborative cinema booking website developed by a team of six members. The platform provides an interactive experience where users can explore movies, book tickets, select seats, and order food and drinks online.</p>
+    </div>
+
+    <div class="project-content">
+        <div class="project-details">
+            <div class="detail-block">
+                <span class="detail-number">01</span>
+                <div>
+                    <h3>Teamwork &amp; My Role</h3>
+                    <p>The project was developed collaboratively by a team of six members, with each member responsible for specific website pages. I was responsible for developing the Food &amp; Drinks page and the Offers page, focusing on presenting food and beverage options and promotional offers in an organized and user-friendly way.</p>
+                </div>
+            </div>
+
+            <div class="detail-block">
+                <span class="detail-number">02</span>
+                <div>
+                    <h3>Website Features</h3>
+                    <ul class="feature-list">
+                        <li>Browse available movies and view detailed movie information</li>
+                        <li>Movie booking and showtime selection</li>
+                        <li>Cinema type selection</li>
+                        <li>Seat type and seat selection</li>
+                        <li>Food &amp; Drinks page with quantity selection</li>
+                        <li>Offers page with available promotions</li>
+                        <li>Booking summary with movie, cinema, showtime, and grand total</li>
+                        <li>Booking confirmation process</li>
+                        <li>Login and Sign Up functionality</li>
+                        <li>Fully responsive design for desktop, tablet, and mobile devices</li>
+<li>Dark and Light Mode with theme switching functionality</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="detail-block">
+                <span class="detail-number">03</span>
+                <div>
+                    <h3>Booking Process</h3>
+                    <p>Users can explore movies, view movie details, and start booking their tickets. They can then choose the cinema, showtime, seat type, and preferred seats. After that, they can browse Food &amp; Drinks, select their items and quantities, and review the booking summary, including all reservation details and the grand total, before confirming their booking.</p>
+                </div>
+            </div>
+
+            <div class="detail-block">
+                <span class="detail-number">04</span>
+                <div>
+                    <h3>Tools &amp; Technologies</h3>
+                    <div class="tech-tags">
+                        <span>HTML</span>
+                        <span>Tailwind CSS</span>
+                        <span>JavaScript</span>
+                        <span>React</span>
+                        <span>Node.js</span>
+                        <span>Express.js</span>
+                        <span>MongoDB</span>
+                        <span>API</span>
+                        <span>Postman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery-column">
+            <figure class="screenshot">
+                <img src="./images/food day.png" alt="Food Day">
+                <figcaption><span>01</span></figcaption>
+            </figure>
+
+            <figure class="screenshot">
+                <img src="./images/cenima1.png" alt="Cinema">
+                <figcaption><span>02</span></figcaption>
+            </figure>
+
+            <figure class="screenshot">
+                <img src="./images/offer dark.png" alt="Offer Night">
+                <figcaption><span>03</span></figcaption>
+            </figure>
+
+            <figure class="screenshot">
+                <img src="./images/offer day.png" alt="Offer Day">
+                <figcaption><span>04</span></figcaption>
+            </figure>
+
+            
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+
+
+
+
+<div class="project-modal" id="forsaModal" hidden>
+    <div class="modal-overlay"></div>
+
+    <div class="modal-box">
+        <button class="modal-close" type="button" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="modal-content">
+            <div class="about-project-heading">
+                <p class="section-kicker"><span class="eyebrow-line"></span> BEHIND THE PROJECT</p>
+                <h2>Simple inputs<br>with <span>smart validation.</span></h2>
+                <p>An interactive sign-in form designed to collect user information through a clean interface, validate input fields, and provide immediate feedback when the form is successfully submitted.</p>
+            </div>
+
+            <div class="project-content">
+                <div class="project-details">
+
+                    <div class="detail-block">
+                        <span class="detail-number">01</span>
+                        <div>
+                            <h3>Form Design &amp; Structure</h3>
+                            <p>I built an interactive sign-in form using HTML, CSS, and JavaScript. The form includes four input fields: Full Name, Email Address, Phone Number, and Password. I focused on creating a simple, organized interface that makes entering and submitting user information straightforward.</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-block">
+                        <span class="detail-number">02</span>
+                        <div>
+                            <h3>Form Validation Features</h3>
+                            <ul class="feature-list">
+                                <li>Full Name is required and accepts letters only, without numbers.</li>
+                                <li>Email validation checks for the @ symbol and .com domain.</li>
+                                <li>Phone Number must contain exactly 11 digits.</li>
+                                <li>Password must be longer than 8 characters.</li>
+                                <li>Required field validation before form submission.</li>
+                                <li>Show/Hide Password functionality.</li>
+                                <li>Success message displayed after valid submission: "Signed in successfully!"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="detail-block">
+                        <span class="detail-number">03</span>
+                        <div>
+                            <h3>Interactive Functionality</h3>
+                            <p>JavaScript handles form validation and user interactions. Each input is checked against its validation requirements before submission. Users can also toggle password visibility to view or hide their entered password. Once all fields meet the required conditions, a confirmation message appears to indicate successful submission.</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-block">
+                        <span class="detail-number">04</span>
+                        <div>
+                            <h3>Tools &amp; Technologies</h3>
+                            <div class="tech-tags">
+                                <span>HTML5</span>
+                                <span>CSS3</span>
+                                <span>JavaScript</span>
+                                <span>Form Validation</span>
+                                <span>DOM Manipulation</span>
+                                <span>Interactive UI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="gallery-column">
+                    <figure class="screenshot screenshot-large">
+                        <video
+                    src="./images/Recording 2026-10-28 183039.mp4"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                ></video>
+                        <figcaption><span>01</span> Sign In Form</figcaption>
+                    </figure>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <footer class="page-footer">
+        <span>ENGY HESHAM <b>© 2026</b></span>
+        <span>DESIGNED WITH <i class="fa-solid fa-heart"></i> &amp; CREATIVITY</span>
+    </footer>
+
+    <script src="wordpress.js"></script>
+            <script>
+        
+const hamburger = document.getElementById("hamburger");
+const dropdown = document.getElementById("dropdown");
+
+hamburger.addEventListener("click", () => {
+
+    dropdown.classList.toggle("active");
+
+    const icon = hamburger.querySelector("i");
+
+    if (dropdown.classList.contains("active")) {
+        icon.classList.replace("fa-bars", "fa-xmark");
+    } else {
+        icon.classList.replace("fa-xmark", "fa-bars");
+    }
+
+});
+
+dropdown.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        dropdown.classList.remove("active");
+
+        const icon = hamburger.querySelector("i");
+        icon.classList.replace("fa-xmark", "fa-bars");
+    });
+});
+
+    </script>
+</body>
+</html>
