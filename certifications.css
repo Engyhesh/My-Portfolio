@@ -208,12 +208,24 @@ span {
     background: linear-gradient(145deg, #51404a, #27232c);
     box-shadow: 0 15px 45px rgba(0,0,0,0.4),
                 0 0 30px rgba(250,129,97,0.2);
-    transform: rotate(-8deg);
+
     display: grid;
     place-items: center;
     position: relative;
     color: var(--light-orange);
     font-size: 80px;
+
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
 }
 
 .award-icon {
@@ -842,6 +854,7 @@ span {
     .organization-logo {
         min-width: 85px;
         width: 85px;
+        margin-left: 25px;
     }
 
     .tera-logo {
