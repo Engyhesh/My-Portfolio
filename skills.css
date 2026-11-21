@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -16,20 +17,23 @@
     --border: rgba(255, 255, 255, 0.09);
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    background-color: #2e2b32;
-    color: white;
+    background-color: var(--bg);
+    color: var(--white);
     font-size: 16px;
     background:
         radial-gradient(ellipse at 78% 20%, rgba(190, 85, 65, 0.16), transparent 45%),
-        #2e2b32;
+        var(--bg);
     min-height: 100vh;
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
+    overflow-x: hidden;
 }
-
-
 
 .nav {
     position: fixed;
@@ -51,7 +55,6 @@ body {
     z-index: 1000;
 }
 
-
 .logo .brand {
     font-size: 27px;
     font-weight: 800;
@@ -60,19 +63,18 @@ body {
     text-decoration: none;
 }
 
-span {
-    color: #fa8161;
+.logo .brand span {
+    color: var(--accent);
 }
 
 .eyebrow-line {
     display: inline-block;
     width: 34px;
     height: 1px;
-    background: #fa8161;
+    background: var(--accent);
     vertical-align: middle;
     margin: 0 8px;
 }
-
 
 .links {
     display: flex;
@@ -91,9 +93,8 @@ span {
 }
 
 .links a:hover {
-    color: #fa8161;
+    color: var(--accent);
 }
-
 
 .links a::after {
     content: "";
@@ -102,7 +103,7 @@ span {
     bottom: 0;
     width: 0;
     height: 2px;
-    background: #fa8161;
+    background: var(--accent);
     transition: width 0.3s ease;
     border-radius: 5px;
 }
@@ -113,7 +114,7 @@ span {
 }
 
 .links a.active {
-    color: #fa8161;
+    color: var(--accent);
 }
 
 .menu-container {
@@ -128,7 +129,11 @@ span {
     cursor: pointer;
 }
 
-/* ///////////////////////////////////////////////////////////////// */
+.dropdown {
+    display: none;
+}
+
+/* //////////////////////////////////////////////////////////////////////////// */
 
 .skills-page {
     position: relative;
@@ -247,6 +252,7 @@ span {
     gap: 22px;
     position: relative;
     z-index: 1;
+    align-items: stretch;
 }
 
 .skill-card {
@@ -256,9 +262,14 @@ span {
     border: 1px solid var(--border);
     border-radius: 18px;
     backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
     transition: 0.35s ease;
     overflow: hidden;
     animation: fadeUp 0.8s ease both;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
 }
 
 .skill-card:nth-child(2) {
@@ -285,6 +296,7 @@ span {
     filter: blur(55px);
     opacity: 0;
     transition: 0.4s ease;
+    pointer-events: none;
 }
 
 .skill-card:hover {
@@ -307,6 +319,7 @@ span {
 .category-icon {
     width: 52px;
     height: 52px;
+    flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -376,12 +389,16 @@ span {
 
 .progress-bar span {
     display: block;
-    width: var(--level);
+    width: 0;
     height: 100%;
     background: linear-gradient(90deg, #fa8161, #ffb09a);
     border-radius: 20px;
     box-shadow: 0 0 12px rgba(250, 129, 97, 0.45);
-    animation: progressLoad 1.3s ease forwards;
+    transition: width 1.4s ease;
+}
+
+.skill-card.animate .progress-bar span {
+    width: var(--level);
 }
 
 .card-footer {
@@ -389,6 +406,7 @@ span {
     align-items: center;
     justify-content: space-between;
     padding-top: 18px;
+    margin-top: auto;
     border-top: 1px solid var(--border);
     color: var(--muted);
     font-size: 11px;
@@ -403,6 +421,103 @@ span {
 
 .skill-card:hover .card-footer i {
     transform: translate(4px, -4px);
+}
+
+.additional-skills {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 22px;
+    position: relative;
+    z-index: 1;
+}
+
+.wide-skill-card {
+    position: relative;
+    width: 100%;
+    padding: 30px 32px;
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: 0.35s ease;
+    overflow: hidden;
+    animation: fadeUp 0.8s ease both;
+}
+
+.wide-skill-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(250, 129, 97, 0.45);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+}
+
+.wide-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.wide-card-heading > div:nth-child(2) {
+    flex: 1;
+}
+
+.wide-card-label {
+    display: block;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.wide-skill-card h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.wide-card-number {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.wide-skill-card .card-description {
+    max-width: 700px;
+    min-height: auto;
+    margin-top: 18px;
+    margin-bottom: 22px;
+}
+
+.pill-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pill-list span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 35px;
+    padding: 8px 15px;
+    border: 1px solid rgba(250, 129, 97, 0.25);
+    border-radius: 50px;
+    background: rgba(250, 129, 97, 0.07);
+    color: #e8dfe3;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition: all 0.3s ease;
+}
+
+.pill-list span:hover {
+    background: rgba(250, 129, 97, 0.16);
+    border-color: var(--accent);
+    color: var(--accent-light);
+    transform: translateY(-3px);
 }
 
 .learning-section {
@@ -484,26 +599,10 @@ span {
     }
 }
 
-@media (max-width: 900px) {
-    .skills-page {
-        padding: 75px 5%;
-    }
 
-    .skills-container {
-        gap: 16px;
-    }
-
-    .skill-card {
-        padding: 25px;
-    }
-
-    .skill-card h2 {
-        font-size: 20px;
-    }
-}
 
 @media (max-width: 650px) {
-     .nav {
+ .nav {
         top: 10px;
         left: 50%;
         transform: translateX(-50%);
@@ -578,11 +677,9 @@ span {
         font-weight: 700;
     }
 
-
-
-    
     .skills-page {
         padding: 65px 6% 50px;
+        margin-top: 65px;
     }
 
     .skills-hero {
@@ -627,6 +724,42 @@ span {
         min-height: auto;
     }
 
+    .skill-bars {
+        gap: 18px;
+    }
+
+    .additional-skills {
+        margin-top: 18px;
+        gap: 18px;
+    }
+
+    .wide-skill-card {
+        padding: 23px 20px;
+    }
+
+    .wide-card-heading {
+        gap: 13px;
+    }
+
+    .wide-skill-card h2 {
+        font-size: 19px;
+    }
+
+    .wide-card-label {
+        font-size: 8px;
+        letter-spacing: 1.3px;
+    }
+
+    .pill-list {
+        gap: 8px;
+    }
+
+    .pill-list span {
+        min-height: 32px;
+        padding: 7px 12px;
+        font-size: 10px;
+    }
+
     .learning-section {
         padding: 23px;
         gap: 15px;
@@ -661,4 +794,19 @@ span {
     .skills-stats {
         gap: 12px;
     }
+
+    .wide-card-heading {
+        gap: 10px;
+    }
+
+    .wide-card-heading .category-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 18px;
+    }
+
+    .wide-skill-card h2 {
+        font-size: 17px;
+    }
 }
+
