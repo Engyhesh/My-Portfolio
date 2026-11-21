@@ -1,0 +1,954 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background-color: #2e2b32;
+    color: white;
+    font-size: 16px;
+    background:
+        radial-gradient(ellipse at 78% 20%, rgba(190, 85, 65, 0.16), transparent 45%),
+        #2e2b32;
+    min-height: 100vh;
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+.nav {
+    position: fixed;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 80px);
+    height: 75px;
+    margin: 0;
+    padding: 0 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    z-index: 1000;
+}
+
+
+.logo .brand {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: white;
+    text-decoration: none;
+}
+
+span {
+    color: #fa8161;
+}
+
+.eyebrow-line {
+    display: inline-block;
+    width: 34px;
+    height: 1px;
+    background: #fa8161;
+    vertical-align: middle;
+    margin: 0 8px;
+}
+
+
+.links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.links a {
+    position: relative;
+    text-decoration: none;
+    color: #c9c6cb;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s ease;
+    padding: 8px 0;
+}
+
+.links a:hover {
+    color: #fa8161;
+}
+
+
+.links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: #fa8161;
+    transition: width 0.3s ease;
+    border-radius: 5px;
+}
+
+.links a:hover::after,
+.links a.active::after {
+    width: 100%;
+}
+
+.links a.active {
+    color: #fa8161;
+}
+
+.menu-container {
+    display: none;
+}
+
+.hamburger {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+
+
+/* /////////////////////////////////////////////////////////////////// */
+
+
+.hero {
+    padding: 65px 7% 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 340px;
+    position: relative;
+    margin-top: 80px;
+}
+
+.hero-content {
+    max-width: 620px;
+    z-index: 2;
+}
+
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 17px;
+    border: 1px solid rgba(250,129,97,0.45);
+    border-radius: 30px;
+    color: var(--light-orange);
+    background: rgba(250,129,97,0.06);
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.section-label i {
+    font-size: 19px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 800;
+    letter-spacing: -3px;
+    line-height: 1.1;
+}
+
+.hero h1 span {
+    color: var(--orange);
+}
+
+.hero-content > p {
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 610px;
+    margin-top: 12px;
+}
+
+.hero-line {
+    width: 200px;
+    height: 2px;
+    margin-top: 30px;
+    background: linear-gradient(to right, var(--orange), transparent);
+}
+
+
+
+
+.hero-visual {
+    width: 350px;
+    height: 260px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.glow-circle {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    background: rgba(250,129,97,0.13);
+    filter: blur(60px);
+    border-radius: 50%;
+}
+
+.certificate-icon {
+    width: 190px;
+    height: 150px;
+    border: 2px solid rgba(255,173,131,0.7);
+    border-radius: 18px;
+    background: linear-gradient(145deg, #51404a, #27232c);
+    box-shadow: 0 15px 45px rgba(0,0,0,0.4),
+                0 0 30px rgba(250,129,97,0.2);
+    transform: rotate(-8deg);
+    display: grid;
+    place-items: center;
+    position: relative;
+    color: var(--light-orange);
+    font-size: 80px;
+}
+
+.award-icon {
+    position: absolute;
+    right: -28px;
+    bottom: -20px;
+    font-size: 65px;
+    color: var(--orange);
+    filter: drop-shadow(0 5px 10px rgba(250,129,97,0.3));
+}
+
+.floating-star {
+    position: absolute;
+    color: var(--orange);
+    font-size: 35px;
+    text-shadow: 0 0 15px var(--orange);
+}
+
+.star-one {
+    top: 25px;
+    left: 30px;
+}
+
+.star-two {
+    bottom: 25px;
+    right: 10px;
+}
+
+.star-three {
+    top: 50px;
+    right: 20px;
+}
+
+
+
+
+.certificates-container {
+    padding: 15px 7% 40px;
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.certificate-card {
+    min-height: 200px;
+    padding: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.055),
+        rgba(255,255,255,0.015)
+    );
+
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 19px;
+
+    transition: 0.4s ease;
+}
+
+.certificate-card::before {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    top: -100px;
+    left: -100px;
+    background: var(--orange);
+    opacity: 0;
+    filter: blur(65px);
+    transition: 0.4s;
+}
+
+.certificate-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(250,129,97,0.65);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+
+.certificate-card:hover::before {
+    opacity: 0.4;
+}
+
+.organization-logo {
+    min-width: 115px;
+    width: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 1;
+}
+
+.certificate-info {
+    flex: 1;
+    min-width: 0;
+    z-index: 1;
+}
+
+.certificate-info h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.certificate-info > p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.certificate-date {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #c9c4ce;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.certificate-date i {
+    color: #ded8e0;
+    font-size: 14px;
+}
+
+.certificate-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 5px;
+
+    gap: 12px;
+    padding: 12px 17px;
+
+    border: 1px solid #fa8161;
+    background: rgba(250, 129, 97, 0.08);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--light-orange);
+
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+.certificate-button:hover {
+    background: rgba(250, 129, 97, 0.18);
+    box-shadow: 0 0 15px rgba(250, 129, 97, 0.15);
+}
+
+
+.certificate-card:hover {
+    opacity: 1;
+}
+
+
+
+
+.depi-logo {
+    font-size: 36px;
+    font-weight: 800;
+    color: white;
+}
+
+.depi-logo span {
+    color: #7c64ed;
+    margin-left: 3px;
+}
+
+.samsung-logo {
+    font-size: 17px;
+    font-weight: 800;
+    font-style: italic;
+    letter-spacing: 1px;
+    color: white;
+    background: #0755c9;
+    border-radius: 50%;
+    padding: 12px 7px;
+}
+
+.tera-logo {
+    width: 100px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.tera-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.div-logo {
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.div-logo i {
+    font-size: 48px;
+    color: white;
+}
+
+.div-logo span {
+    font-size: 16px;
+}
+
+.itgate-logo {
+    flex-direction: column;
+    gap: 0;
+}
+
+.itgate-logo span {
+    font-size: 42px;
+    font-weight: 800;
+    color: #40b7d9;
+}
+
+.itgate-logo small {
+    letter-spacing: 4px;
+    font-size: 10px;
+    color: white;
+}
+
+.eraasoft-logo {
+    flex-direction: column;
+    gap: 5px;
+    color: #40b9c9;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.eraasoft-logo i {
+    font-size: 35px;
+}
+
+.nile-logo {
+    flex-direction: column;
+    gap: 3px;
+}
+
+.nile-logo span {
+    font-size: 45px;
+    font-weight: 800;
+    color: #18a9e2;
+}
+
+.nile-logo small {
+    font-size: 10px;
+    color: white;
+}
+
+
+.progress-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 100%;
+    width: 100%;
+    margin-top: 5px;
+
+    gap: 10px;
+    padding: 12px 17px;
+
+    color: #c5bdcc;
+    border: 1px solid rgba(170, 160, 185, 0.35);
+    background: rgba(170, 160, 185, 0.08);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.3s;
+}
+
+.progress-button:hover {
+    background: rgba(170, 160, 185, 0.15);
+    border-color: rgba(170, 160, 185, 0.55);
+    box-shadow: 0 0 15px rgba(170, 160, 185, 0.08);
+}
+
+
+
+
+.bottom-banner {
+    margin: 0 7% 45px;
+    padding: 20px 30px;
+    border: 1px solid rgba(250,129,97,0.35);
+    border-radius: 50px;
+    background: rgba(255,255,255,0.025);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.banner-message {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.banner-message > i {
+    font-size: 35px;
+    color: var(--orange);
+}
+
+.banner-message p {
+    font-size: 16px;
+    color: #ddd8e0;
+}
+
+.banner-message span {
+    color: var(--orange);
+    font-weight: 700;
+}
+
+.explore-button {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 22px;
+    border: 1px solid var(--orange);
+    border-radius: 30px;
+    text-decoration: none;
+    color: var(--light-orange);
+    font-size: 14px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.explore-button:hover{
+    color: #fa8161;
+}
+
+.page-footer {
+    min-height: 75px;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa4af;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.page-footer b,
+.page-footer i {
+    color:#fa8161;
+}
+
+
+
+
+
+
+
+
+@media (max-width: 768px) {
+
+    .nav {
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(100% - 30px);
+        height: 62px;
+        padding: 0 20px;
+        border-radius: 13px;
+    }
+
+    .logo .brand {
+        font-size: 25px;
+    }
+
+    .links {
+        display: none;
+    }
+
+    .menu-container {
+        display: block;
+        position: relative;
+    }
+
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        background: transparent;
+        border: none;
+        color: #fa8161;
+        cursor: pointer;
+    }
+
+    .dropdown {
+        display: none;
+        position: absolute;
+        top: 45px;
+        right: 0;
+        width: 210px;
+        padding: 10px;
+        background: rgba(37, 34, 43, 0.97);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,0.1);
+        border-radius: 14px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        z-index: 200;
+    }
+
+    .dropdown.active {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .dropdown a {
+        text-decoration: none;
+        color: #c9c6cb;
+        padding: 13px 15px;
+        font-size: 14px;
+        border-radius: 8px;
+        transition: 0.3s ease;
+    }
+
+    .dropdown a:hover {
+        color: #fa8161;
+        background: rgba(250,129,97,0.08);
+    }
+
+    .dropdown a.active {
+        color: #fa8161;
+        background: rgba(250,129,97,0.12);
+        font-weight: 700;
+    }
+
+
+
+
+    .hero {
+        padding: 45px 6% 25px;
+        margin-top: 75px;
+        min-height: auto;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 8vw, 58px);
+        letter-spacing: -2px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .section-label {
+        font-size: 13px;
+        padding: 9px 14px;
+    }
+
+    .hero-line {
+        width: 150px;
+        margin-top: 23px;
+    }
+
+
+
+
+    .certificates-container {
+        padding: 20px 5% 35px;
+    }
+
+    .certificates-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .certificate-card {
+        min-height: 180px;
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .organization-logo {
+        min-width: 90px;
+        width: 90px;
+    }
+
+    .tera-logo {
+        width: 90px;
+        height: 75px;
+    }
+
+    .certificate-info {
+        flex: 1;
+        min-width: 0;
+        margin-left: 30px;
+    }
+
+    .certificate-info h3 {
+        font-size: 16px;
+    }
+
+    .certificate-info > p {
+        font-size: 12px;
+    }
+
+    .certificate-date {
+        font-size: 11px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+    }
+
+    .certificate-button,
+    .progress-button {
+        flex: 0 0 100%;
+        width: 100%;
+        margin-top: 5px;
+        padding: 12px 15px;
+        font-size: 12px;
+    }
+
+
+
+
+    .bottom-banner {
+        margin: 0 5% 35px;
+        padding: 22px;
+        border-radius: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .banner-message {
+        gap: 15px;
+    }
+
+    .banner-message > i {
+        font-size: 28px;
+    }
+
+    .banner-message p {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .explore-button {
+        font-size: 13px;
+        padding: 11px 18px;
+    }
+
+
+
+
+}
+
+
+
+
+@media (min-width: 390px) and (max-width: 480px) {
+
+    .nav {
+        width: calc(100% - 32px);
+        height: 62px;
+        padding: 0 20px;
+    }
+
+    .hero {
+        padding: 48px 6% 25px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-content > p {
+        font-size: 15px;
+        max-width: 100%;
+    }
+
+    .certificate-card {
+        padding: 22px 18px;
+        gap: 14px;
+    }
+
+    .organization-logo {
+        min-width: 85px;
+        width: 85px;
+    }
+
+    .tera-logo {
+        width: 85px;
+        height: 75px;
+    }
+
+    .certificate-info h3 {
+        font-size: 15px;
+    }
+
+    .certificate-info > p {
+        font-size: 12px;
+    }
+
+    .certificate-date {
+        font-size: 11px;
+    }
+
+}
+
+
+
+
+@media (max-width: 389px) {
+
+    .nav {
+        width: calc(100% - 24px);
+        height: 58px;
+        padding: 0 16px;
+    }
+
+    .logo .brand {
+        font-size: 23px;
+    }
+
+    .hero {
+        padding: 38px 6% 20px;
+        margin-top: 70px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-content > p {
+        font-size: 13px;
+    }
+
+    .section-label {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .certificate-card {
+        padding: 18px 13px;
+        gap: 11px;
+    }
+
+    .organization-logo {
+        min-width: 72px;
+        width: 72px;
+    }
+
+    .tera-logo {
+        width: 72px;
+        height: 65px;
+    }
+
+    .depi-logo {
+        font-size: 25px;
+    }
+
+    .samsung-logo {
+        font-size: 13px;
+    }
+
+    .nile-logo span {
+        font-size: 35px;
+    }
+
+    .certificate-info h3 {
+        font-size: 13px;
+    }
+
+    .certificate-info > p {
+        font-size: 10px;
+    }
+
+    .certificate-date {
+        font-size: 10px;
+        gap: 6px;
+    }
+
+    .certificate-button,
+    .progress-button {
+        font-size: 11px;
+        padding: 10px;
+    }
+
+    .banner-message p {
+        font-size: 12px;
+    }
+
+    .explore-button {
+        font-size: 11px;
+    }
+
+}
