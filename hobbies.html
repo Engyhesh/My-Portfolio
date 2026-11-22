@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="hobbies.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <main class="hobbies-page">
+        <nav class="nav">
+            <div class="logo">
+                <a class="brand" href="./index.html" aria-label="Engy Hesham home">EH<span>.</span></a>
+            </div>
+            <div class="links">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" class="mobile-hide " >About Me</a>
+            <a href="./projects.html">What I Do</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./hobbies.html" class="mobile-hide active">Hobbies</a>
+            <a href="./contact.html" class="mobile-hide">Contact Me</a>
+            </div>
+
+        <div class="menu-container">
+            <button class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        <div class="dropdown" id="dropdown">
+            <a href="./index.html" >Home</a>
+            <a href="./about.html" >About Me</a>
+            <a href="./projects.html" >What I Do</a>
+            <a href="./skills.html">Skills</a>
+            <a href="./certifications.html">Certifications</a>
+            <a href="./hobbies.html" class="active">Hobbies</a>
+            <a href="./contact.html">Contact Me</a>
+        </div>
+    </div>
+        </nav>
+
+<!--/////////////////////////////////////////////////////////////////////////////////  -->
+
+<section class="hobbies-hero">
+
+        <div class="hero-content">
+
+            <span class="section-label">
+                <i class="fa-solid fa-palette"></i>
+                My Hobbies
+            </span>
+
+            <h1>
+                Creating Little
+                Pieces of
+                <span>Happiness</span>
+                <i class="fa-regular fa-heart heart-icon"></i>
+            </h1>
+
+            <p>
+                Art has always been my happy place. I love drawing,
+                painting, and making handmade crafts — from mini art
+                pieces to adorable air dry clay creations.
+            </p>
+
+            <a href="#creative-gallery" class="explore-btn">
+                Explore My Creations
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="hero-glow"></div>
+
+            <img
+                src="./images/77f51f1a-3623-4abd-a9bb-2f0e7186bd6c (1).png"
+                alt="My painting and art supplies"
+            >
+
+            <span class="floating-star star-one">✦</span>
+            <span class="floating-star star-two">✧</span>
+            <span class="floating-heart">♡</span>
+
+        </div>
+
+    </section>
+
+    <section class="hobby-categories">
+
+        <a href="#painting" class="category active">
+            <i class="fa-solid fa-palette"></i>
+            Painting & Drawing
+        </a>
+
+        <a href="#handmade" class="category">
+            <i class="fa-regular fa-heart"></i>
+            Handmade Crafts
+        </a>
+
+        <a href="#clay" class="category">
+            <i class="fa-solid fa-shapes"></i>
+            Air Dry Clay
+        </a>
+
+        <a href="#mini-creations" class="category">
+            <i class="fa-solid fa-cube"></i>
+            Mini Creations
+        </a>
+
+    </section>
+
+    <section class="creative-gallery" id="creative-gallery">
+
+        <div class="gallery-header">
+            <div>
+                <span class="small-heading">MADE WITH LOVE</span>
+                <h2>My Creative Corner<span>.</span></h2>
+                <p>A little collection of things I enjoy creating.</p>
+            </div>
+
+            <span class="gallery-decoration">✦</span>
+        </div>
+
+        <div class="gallery-grid">
+
+            <article class="gallery-item painting-item" id="painting">
+                <img src="images/hobbies/painting.jpg" alt="Hand painted artwork">
+
+                <div class="gallery-overlay">
+                    <span>Painting & Drawing</span>
+                    <h3>Colors & Creativity</h3>
+                </div>
+            </article>
+
+            <article class="gallery-item handmade-item" id="handmade">
+                <img src="images/hobbies/handmade.jpg" alt="Handmade craft creation">
+
+                <div class="gallery-overlay">
+                    <span>Handmade Crafts</span>
+                    <h3>Little Handmade Details</h3>
+                </div>
+            </article>
+
+            <article class="gallery-item clay-item" id="clay">
+                <img src="images/hobbies/clay.jpg" alt="Air dry clay mushroom creation">
+
+                <div class="gallery-overlay">
+                    <span>Air Dry Clay</span>
+                    <h3>Made From Clay</h3>
+                </div>
+            </article>
+
+            <article class="gallery-item mini-item" id="mini-creations">
+                <img src="images/hobbies/mini-art.jpg" alt="Miniature painting">
+
+                <div class="gallery-overlay">
+                    <span>Mini Creations</span>
+                    <h3>Small Things, Big Joy</h3>
+                </div>
+            </article>
+
+            <article class="gallery-item craft-item">
+                <img src="images/hobbies/clay-crafts.jpg" alt="Handmade clay accessories">
+
+                <div class="gallery-overlay">
+                    <span>Creative Experiments</span>
+                    <h3>Creating Something New</h3>
+                </div>
+            </article>
+
+            <article class="gallery-item night-painting">
+                <img src="images/hobbies/night-painting.jpg" alt="Night sky painting">
+
+                <div class="gallery-overlay">
+                    <span>Painting</span>
+                    <h3>Little Art Moments</h3>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="creative-quote">
+
+        <div class="quote-decoration left-decoration">
+            <i class="fa-regular fa-paper-plane"></i>
+        </div>
+
+        <div class="quote-content">
+            <p>A creative mind, a calm heart,</p>
+            <h2>and <span>endless ideas</span></h2>
+        </div>
+
+        <div class="quote-decoration right-decoration">
+            <i class="fa-solid fa-paintbrush"></i>
+            <i class="fa-solid fa-pencil"></i>
+            <i class="fa-solid fa-heart"></i>
+        </div>
+
+    </section>
+
+    </main>
+
+                <script>
+        
+const hamburger = document.getElementById("hamburger");
+const dropdown = document.getElementById("dropdown");
+
+hamburger.addEventListener("click", () => {
+
+    dropdown.classList.toggle("active");
+
+    const icon = hamburger.querySelector("i");
+
+    if (dropdown.classList.contains("active")) {
+        icon.classList.replace("fa-bars", "fa-xmark");
+    } else {
+        icon.classList.replace("fa-xmark", "fa-bars");
+    }
+
+});
+
+dropdown.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        dropdown.classList.remove("active");
+
+        const icon = hamburger.querySelector("i");
+        icon.classList.replace("fa-xmark", "fa-bars");
+    });
+});
+
+    </script>
+    
+</body>
+</html>
