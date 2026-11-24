@@ -307,6 +307,7 @@ section {
 
 
 
+
 @media screen and (max-width: 900px) {
 
     .nav {
@@ -332,19 +333,27 @@ section {
         margin-left: 0;
     }
 
-    .profile {
-        width: 100%;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-    }
+.profile {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 
-    .profile img {
-        width: 75%;
-        height: auto;
-        aspect-ratio: 1;
-        object-fit: cover;
-    }
+
+    filter: drop-shadow(0 0 10px #fa8161)
+            drop-shadow(0 0 20px rgba(250, 129, 97, 0.7));
+}
+
+.profile img {
+    display: block;
+    width: 185px;
+    height: 185px;
+    margin: 0;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: none;
+}
 
     .quick-facts {
         width: 100%;
@@ -363,6 +372,7 @@ section {
     .listTwo {
         gap: 10px;
     }
+
 }
 
 @media screen and (max-width: 600px) {

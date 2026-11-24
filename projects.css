@@ -326,6 +326,25 @@ span {
     display: none;
 }
 
+    .page-footer {
+    min-height: 75px;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa4af;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.page-footer b,
+.page-footer i {
+    color:#fa8161;
+}
+
 
 
 
@@ -487,6 +506,25 @@ span {
         gap: 12px;
         padding: 20px;
     }
+
+    .page-footer {
+    min-height: 75px;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa4af;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.page-footer b,
+.page-footer i {
+    color:#fa8161;
+}
 }
 
 @media (max-width: 480px) {

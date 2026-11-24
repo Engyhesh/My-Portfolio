@@ -1042,19 +1042,25 @@ span {
 
 
 
-    .page-footer {
-        width: 100%;
-        min-height: auto;
-        margin-top: 40px;
-        padding: 25px 10px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        gap: 12px;
-        line-height: 1.7;
-    }
+.page-footer {
+    min-height: 75px;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #aaa4af;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.page-footer b,
+.page-footer i {
+    color:#fa8161;
+}
+
 }
 
 
