@@ -473,7 +473,6 @@ section {
 }
 
 
-
 @media screen and (max-width: 600px) {
 
     section .left .profile {
@@ -490,28 +489,25 @@ section {
         border-radius: 50%;
         overflow: hidden;
 
+        border: none;
         background: transparent;
+
         flex-shrink: 0;
 
-        filter:
-            drop-shadow(0 0 6px rgba(250, 129, 97, 0.6))
-            drop-shadow(0 0 12px rgba(250, 129, 97, 0.3));
+        filter: drop-shadow(0 5px 12px rgba(250, 129, 97, 0.35));
+        box-shadow: none;
     }
 
     section .left .profile img {
         display: block;
-
         width: 100%;
         height: 100%;
-
         margin: 0;
 
-        aspect-ratio: 1 / 1;
         object-fit: cover;
         object-position: center;
 
         border-radius: 50%;
-
         filter: none;
     }
 }
