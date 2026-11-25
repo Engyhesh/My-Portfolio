@@ -500,8 +500,15 @@ span {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    backface-visibility: hidden;
-    transform: translateZ(0);
+    transform: none;
+    -webkit-transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+}
+
+.service-card:hover .media-link video {
+    transform: none;
+    -webkit-transform: none;
 }
 
     .card-copy {
