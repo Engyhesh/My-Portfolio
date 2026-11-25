@@ -16,7 +16,6 @@
 <body>
     <div>
         <nav class="nav">
-
             <div class="logo">
                 <a class="brand" href="./index.html" aria-label="Engy Hesham home">EH<span>.</span></a>
             </div>
@@ -46,7 +45,6 @@
                     <a href="./contact.html">Contact Me</a>
                 </div>
             </div>
-
         </nav>
     </div>
 
@@ -63,9 +61,16 @@
         <section class="service-grid" aria-label="My areas of work">
 
             <article class="service-card featured-card">
-
                 <a class="media-link" href="./wordpress.html" aria-label="Explore WordPress design">
-                    <video autoplay muted loop playsinline webkit-playsinline preload="metadata">
+                    <video
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        webkit-playsinline
+                        preload="auto"
+                        muted="muted"
+                    >
                         <source src="./images/Untitled-Design4 - Trim.mp4" type="video/mp4">
                     </video>
 
@@ -77,18 +82,14 @@
                 <div class="card-copy">
                     <div class="card-number">01 / WEBSITE BUILDING</div>
                     <h2>WordPress Design</h2>
-                    <p>
-                        Responsive, easy-to-use websites built with WordPress, Elementor, WPBakery, and WooCommerce.
-                    </p>
+                    <p>Responsive, easy-to-use websites built with WordPress, Elementor, WPBakery, and WooCommerce.</p>
                     <a class="text-link" href="./wordpress.html">
                         Explore WordPress work <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
-
             </article>
 
             <article class="service-card">
-
                 <a class="media-link" href="./frontend.html" aria-label="Explore Front-End design">
                     <video autoplay muted loop playsinline webkit-playsinline preload="metadata">
                         <source src="./images/Untitled-Design5 - Trim.mp4" type="video/mp4">
@@ -102,18 +103,14 @@
                 <div class="card-copy">
                     <div class="card-number">02 / WEB DEVELOPMENT</div>
                     <h2>Front-End Development</h2>
-                    <p>
-                        Clean, responsive interfaces using HTML, CSS, JavaScript, and React, with a focus on usability.
-                    </p>
+                    <p>Clean, responsive interfaces using HTML, CSS, JavaScript, and React, with a focus on usability.</p>
                     <a class="text-link" href="./frontend.html">
                         Explore Front-End work <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
-
             </article>
 
             <article class="service-card">
-
                 <div class="media-link media-static">
                     <video autoplay muted loop playsinline webkit-playsinline preload="metadata">
                         <source src="./images/Untitled-Design6 - Trim.mp4" type="video/mp4">
@@ -123,35 +120,27 @@
                 <div class="card-copy">
                     <div class="card-number">03 / USER EXPERIENCE</div>
                     <h2>UI/UX Design</h2>
-                    <p>
-                        User-focused design starting with understanding needs, then moving through wireframes and visual design in Figma.
-                    </p>
+                    <p>User-focused design starting with understanding needs, then moving through wireframes and visual design in Figma.</p>
                     <a class="text-link" href="./wordpress.html">
                         Explore UX\UI work <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
-
             </article>
 
         </section>
 
         <section class="closing-note">
             <span class="closing-mark">✳</span>
-
             <div>
                 <h2>Have an idea in mind?</h2>
-                <p>
-                    I’m always interested in learning, creating, and taking on new challenges.
-                </p>
+                <p>I’m always interested in learning, creating, and taking on new challenges.</p>
             </div>
-
             <a href="https://www.linkedin.com/in/engy-hesham762/" target="_blank" rel="noopener noreferrer">
                 Let’s connect <i class="fa-solid fa-arrow-up-right-from-square"></i>
             </a>
         </section>
 
         <footer class="page-footer">
-
             <span class="footer-left">
                 Engy Hesham <b>© 2026</b>
             </span>
@@ -161,7 +150,6 @@
                 <i class="fa-solid fa-heart"></i>
                 &amp; creativity
             </span>
-
         </footer>
 
     </main>
@@ -191,60 +179,25 @@
             });
         });
 
-        // Video autoplay settings
-        const videos = document.querySelectorAll(".service-card video");
+        // Test autoplay on the first video only
+        const testVideo = document.querySelector(".service-card video");
 
-        videos.forEach(video => {
+        window.addEventListener("load", async () => {
 
-            video.muted = true;
-            video.defaultMuted = true;
-            video.playsInline = true;
+            testVideo.muted = true;
+            testVideo.defaultMuted = true;
+            testVideo.playsInline = true;
 
-            video.setAttribute("muted", "");
-            video.setAttribute("playsinline", "");
-            video.setAttribute("webkit-playsinline", "");
-            video.setAttribute("autoplay", "");
-            video.setAttribute("loop", "");
+            testVideo.load();
 
-            video.addEventListener("canplay", () => {
-                if (video.getBoundingClientRect().height > 0) {
-                    video.play().catch(error => {
-                        console.log("Autoplay failed:", error);
-                    });
-                }
-            }, { once: true });
+            try {
+                await testVideo.play();
+                console.log("Video autoplay successful");
 
-        });
+            } catch (error) {
+                console.log("Autoplay blocked:", error.name, error.message);
+            }
 
-        // Play videos when they enter the screen
-        const videoObserver = new IntersectionObserver(entries => {
-
-            entries.forEach(entry => {
-
-                const video = entry.target;
-
-                if (entry.isIntersecting) {
-
-                    video.muted = true;
-
-                    video.play().catch(error => {
-                        console.log("Video playback error:", error);
-                    });
-
-                } else {
-
-                    video.pause();
-
-                }
-
-            });
-
-        }, {
-            threshold: 0.25
-        });
-
-        videos.forEach(video => {
-            videoObserver.observe(video);
         });
 
     </script>
