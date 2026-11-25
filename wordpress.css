@@ -1105,3 +1105,23 @@ span {
     }
     
 }
+
+
+
+
+@media (max-width: 700px) {
+
+    .featured-info .project-button,
+    .featured-info .details-toggle {
+        width: calc(50% - 6px);
+        justify-content: center;
+        align-items: center;
+        padding: 12px 6px;
+        margin: 20px 2px 0;
+        gap: 7px;
+        font-size: 10px;
+        white-space: nowrap;
+        vertical-align: middle;
+    }
+
+}

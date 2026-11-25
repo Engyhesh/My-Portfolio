@@ -1136,3 +1136,26 @@ span {
         grid-template-columns: 1fr;
     }
 }
+
+
+@media (max-width: 700px) {
+    .featured-info {
+        text-align: center;
+    }
+
+    .featured-info .project-button,
+    .featured-info .details-toggle {
+        display: inline-flex !important;
+        width: 47% !important;
+        max-width: 47%;
+        min-width: 0;
+        margin: 20px 1% 0 !important;
+        padding: 12px 3px;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        font-size: 9px;
+        white-space: nowrap;
+        vertical-align: top;
+    }
+}
