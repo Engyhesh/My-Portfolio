@@ -70,11 +70,13 @@
 
             <article class="service-card">
                 <div class="media-link media-static">
-                    <a class="media-link" href="./frontend.html" aria-label="Explore WordPress design"> 
-                <video autoplay muted loop playsinline webkit-playsinline preload="auto">
-                    <source src="./images/Untitled design5 - Trim.mp4" type="video/mp4">
-                </video>
-                <span class="media-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    <a class="media-link" href="./frontend.html" aria-label="Explore Front-End design">
+                        <video autoplay muted loop playsinline webkit-playsinline preload="auto">
+                            <source src="./images/Untitled design5 - Trim.mp4" type="video/mp4">
+                        </video>
+                        <span class="media-arrow">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </span>
                     </a>
                 </div>
                 <div class="card-copy">
@@ -143,41 +145,41 @@ dropdown.querySelectorAll("a").forEach(link => {
 const videos = document.querySelectorAll(".service-card video");
 
 videos.forEach(video => {
+
     video.muted = true;
     video.defaultMuted = true;
+    video.playsInline = true;
     video.autoplay = true;
     video.loop = true;
-    video.playsInline = true;
 
     video.setAttribute("muted", "");
     video.setAttribute("autoplay", "");
-    video.setAttribute("loop", "");
     video.setAttribute("playsinline", "");
     video.setAttribute("webkit-playsinline", "");
+    video.setAttribute("loop", "");
 
     const playVideo = () => {
-        video.play().catch(() => {});
+        video.muted = true;
+
+        const playPromise = video.play();
+
+        if (playPromise !== undefined) {
+            playPromise.catch(error => {
+                console.log("Video autoplay was blocked:", error);
+            });
+        }
     };
 
     if (video.readyState >= 2) {
         playVideo();
     } else {
-        video.addEventListener("loadeddata", playVideo, { once: true });
+        video.addEventListener("loadeddata", playVideo, {
+            once: true
+        });
+
+        video.load();
     }
 
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                playVideo();
-            } else {
-                video.pause();
-            }
-        });
-    }, {
-        threshold: 0.1
-    });
-
-    observer.observe(video);
 });
 </script>
 </body>

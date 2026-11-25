@@ -721,23 +721,37 @@ span {
     font-size: 12px;
 }
 
-    .page-footer {
-    min-height: 75px;
-    padding: 20px 7%;
+
+.page-footer {
+    width: 100%;
+    padding: 25px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: #aaa4af;
-    font-size: 10px;
+
+    color: #fa8161;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 1px;
+
+    border-top: 1px solid rgba(250, 129, 97, 0.18);
 }
 
-.page-footer b,
-.page-footer i {
-    color:#fa8161;
+.footer-left,
+.footer-right {
+    color: #fa8161;
+}
+
+.footer-left b {
+    font-weight: 700;
+    margin-left: 3px;
+}
+
+.footer-right i {
+    color: #fa8161;
+    font-size: 13px;
+    margin: 0 3px;
 }
 
 
@@ -848,25 +862,7 @@ span {
     .mini-item {
         grid-row: span 2;
     }
-    
-    .page-footer {
-    min-height: 75px;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    color: #aaa4af;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1px;
-}
 
-.page-footer b,
-.page-footer i {
-    color:#fa8161;
-}
 
 }
 
@@ -1010,6 +1006,61 @@ span {
     .reels-footer {
         flex-direction: column;
         gap: 12px;
+    }
+
+    .gallery-item {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 0.8s ease,
+            transform 0.8s cubic-bezier(0.2, 0.7, 0.3, 1),
+            box-shadow 0.8s ease;
+    }
+
+
+
+    .gallery-item.scroll-hidden {
+        opacity: 0;
+        transform: translateY(35px) scale(0.94);
+    }
+
+
+
+    .gallery-item.scroll-active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+
+        box-shadow:
+            inset 0 0 0 2px rgba(250, 129, 97, 0.65),
+            0 8px 30px rgba(250, 129, 97, 0.13);
+    }
+
+
+
+    .gallery-item img {
+        transition: transform 1s cubic-bezier(0.2, 0.7, 0.3, 1);
+    }
+
+    .gallery-item.scroll-hidden img {
+        transform: scale(1.12);
+    }
+
+    .gallery-item.scroll-active img {
+        transform: scale(1);
+    }
+    .page-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 20px 12px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .footer-left,
+    .footer-right {
+        font-size: 10px;
     }
 }
 

@@ -742,10 +742,30 @@ span {
         gap: 18px;
     }
 
-    .certificate-card {
-        min-height: 180px;
-        padding: 22px;
-        gap: 15px;
+     .certificate-card {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 0.7s ease,
+            transform 0.7s ease,
+            border-color 0.7s ease,
+            box-shadow 0.7s ease;
+    }
+
+    .certificate-card.scroll-hidden {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    .certificate-card.scroll-active {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+
+        border-color: rgba(250, 129, 97, 0.55);
+
+        box-shadow:
+            0 0 15px rgba(250, 129, 97, 0.12),
+            0 8px 30px rgba(250, 129, 97, 0.08);
     }
 
     .organization-logo {

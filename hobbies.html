@@ -220,7 +220,7 @@
                 <video src="./images/Copy 280163A2-9014-4E4d-Aa00-Cdcd9ed93882.mp4"
                         muted
                         playsinline
-                        preload="metadata">
+                        preload="auto">
                 </video>
                 <div class="reel-caption">
                     <span>01 / Crafting</span>
@@ -233,7 +233,7 @@
                 <video src="./images/shlls.mp4"
                         muted
                         playsinline
-                        preload="metadata">
+                        preload="auto">
                 </video>
                 <div class="reel-caption">
                     <span>02 / HANDMADE</span>
@@ -246,7 +246,7 @@
                 <video src="./images/74.mp4"
                         muted
                         playsinline
-                        preload="metadata">
+                        preload="auto">
                 </video>
                 <div class="reel-caption">
                     <span>03 / AIR DRY CLAY</span>
@@ -259,7 +259,7 @@
                 <video src="./images/5.mp4"
                         muted
                         playsinline
-                        preload="metadata">
+                        preload="auto">
                 </video>
                 <div class="reel-caption">
                     <span>04 / MINI ART</span>
@@ -272,21 +272,34 @@
                 <video src="./images/23.mp4"
                         muted
                         playsinline
-                        preload="metadata">
+                        preload="auto">
                 </video>
                 <div class="reel-caption">
                     <span>05 / CREATIVE MOMENTS</span>
                     <h3>Something New</h3>
                 </div>
             </article>
+
+            <article class="reel-card">
+                <video src="./images/33.mp4"
+                        muted
+                        playsinline
+                        preload="auto">
+                </video>
+                <div class="reel-caption">
+                    <span>06 / HANDMADE</span>
+                    <h3>Little Handmade Details</h3>
+                </div>
+            </article>
+
             <article class="reel-card">
                 <video src="./images/66.mp4"
                         muted
                         playsinline
-                        preload="metadata">
+                        preload="auto">
                 </video>
                 <div class="reel-caption">
-                    <span>06 / MINI ART</span>
+                    <span>07 / MINI ART</span>
                     <h3>Small Things, Big Joy</h3>
                 </div>
             </article>
@@ -306,7 +319,7 @@
         <div class="reel-counter">
             <span id="currentReel">01</span>
             <span class="counter-line"></span>
-            <span id="totalReels">06</span>
+            <span id="totalReels">07</span>
         </div>
 
         <p>Every little creation has its own story.</p>
@@ -316,9 +329,18 @@
 </section>
 
     <footer class="page-footer">
-        <span>ENGY HESHAM <b>© 2026</b></span>
-        <span>DESIGNED WITH <i class="fa-solid fa-heart"></i> &amp; CREATIVITY</span>
-    </footer>
+
+    <span class="footer-left">
+        Engy Hesham <b>© 2026</b>
+    </span>
+
+    <span class="footer-right">
+        Designed with love
+        <i class="fa-solid fa-heart"></i>
+        & creativity
+    </span>
+
+</footer>
 
     </main>
 
@@ -364,44 +386,51 @@ let activeReel = 0;
 totalReels.textContent = String(reelCards.length).padStart(2, "0");
 
 function updateReels() {
-
     reelCards.forEach((card, index) => {
-
         const video = card.querySelector("video");
 
         card.classList.remove("active", "prev", "next");
 
+        if (!video) return;
+
         video.pause();
 
         if (index === activeReel) {
-
             card.classList.add("active");
 
-            video.currentTime = 0;
+            video.muted = true;
+            video.playsInline = true;
 
-            video.play().catch(() => {});
+            const playVideo = () => {
+                video.currentTime = 0;
 
-        }
+                video.play().catch(error => {
+                    console.log("Video playback error:", error);
+                });
+            };
 
-        else if (index ===
-            (activeReel - 1 + reelCards.length) % reelCards.length) {
+            if (video.readyState >= 2) {
+                playVideo();
+            } else {
+                video.addEventListener("canplay", playVideo, {
+                    once: true
+                });
+                video.load();
+            }
 
+        } else if (
+            index === (activeReel - 1 + reelCards.length) % reelCards.length
+        ) {
             card.classList.add("prev");
 
-        }
-
-        else if (index ===
-            (activeReel + 1) % reelCards.length) {
-
+        } else if (
+            index === (activeReel + 1) % reelCards.length
+        ) {
             card.classList.add("next");
-
         }
-
     });
 
-    currentReel.textContent =
-        String(activeReel + 1).padStart(2, "0");
-
+    currentReel.textContent = String(activeReel + 1).padStart(2, "0");
 }
 
 function nextVideo() {
@@ -455,6 +484,8 @@ reelCards.forEach((card, index) => {
 
             updateReels();
 
+            
+
         }
 
     });
@@ -464,6 +495,49 @@ reelCards.forEach((card, index) => {
 
 
 updateReels();
+
+
+
+const galleryItems = document.querySelectorAll(".gallery-item");
+
+if (
+    window.innerWidth <= 768 &&
+    "IntersectionObserver" in window
+) {
+
+    const galleryObserver = new IntersectionObserver((entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.remove("scroll-hidden");
+
+                entry.target.classList.add("scroll-active");
+
+                galleryObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.2,
+        rootMargin: "0px 0px -40px 0px"
+
+    });
+
+
+    galleryItems.forEach(item => {
+
+        item.classList.add("scroll-hidden");
+
+        galleryObserver.observe(item);
+
+    });
+
+}
 
 
     </script>

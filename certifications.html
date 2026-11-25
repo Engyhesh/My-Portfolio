@@ -341,34 +341,108 @@
 
     </main>   
             <script>
-        
-const hamburger = document.getElementById("hamburger");
-const dropdown = document.getElementById("dropdown");
+document.addEventListener("DOMContentLoaded", () => {
 
-hamburger.addEventListener("click", () => {
 
-    dropdown.classList.toggle("active");
 
-    const icon = hamburger.querySelector("i");
+    const hamburger = document.querySelector(".hamburger");
+    const dropdown = document.querySelector(".dropdown");
 
-    if (dropdown.classList.contains("active")) {
-        icon.classList.replace("fa-bars", "fa-xmark");
-    } else {
-        icon.classList.replace("fa-xmark", "fa-bars");
+    if (hamburger && dropdown) {
+
+        hamburger.addEventListener("click", (e) => {
+            e.stopPropagation();
+
+            dropdown.classList.toggle("active");
+
+            const icon = hamburger.querySelector("i");
+
+            if (icon) {
+                icon.classList.toggle("fa-bars");
+                icon.classList.toggle("fa-xmark");
+            }
+        });
+
+
+        document.addEventListener("click", (e) => {
+
+            if (
+                !hamburger.contains(e.target) &&
+                !dropdown.contains(e.target)
+            ) {
+                dropdown.classList.remove("active");
+
+                const icon = hamburger.querySelector("i");
+
+                if (icon) {
+                    icon.classList.add("fa-bars");
+                    icon.classList.remove("fa-xmark");
+                }
+            }
+
+        });
+
+        dropdown.querySelectorAll("a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                dropdown.classList.remove("active");
+
+                const icon = hamburger.querySelector("i");
+
+                if (icon) {
+                    icon.classList.add("fa-bars");
+                    icon.classList.remove("fa-xmark");
+                }
+
+            });
+
+        });
+
+    }
+
+
+    const cards = document.querySelectorAll(".certificate-card");
+
+    if (
+        window.innerWidth <= 768 &&
+        "IntersectionObserver" in window
+    ) {
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.remove("scroll-hidden");
+
+                    entry.target.classList.add("scroll-active");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -30px 0px"
+        });
+
+
+        cards.forEach(card => {
+
+            card.classList.add("scroll-hidden");
+
+            observer.observe(card);
+
+        });
+
     }
 
 });
-
-dropdown.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        dropdown.classList.remove("active");
-
-        const icon = hamburger.querySelector("i");
-        icon.classList.replace("fa-xmark", "fa-bars");
-    });
-});
-
-    </script>
+</script>
 
 </body>
 </html>        

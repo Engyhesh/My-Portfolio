@@ -327,7 +327,7 @@ span {
 }
 
     .page-footer {
-    min-height: 75px;
+    min-height: 50px;
     padding: 20px 7%;
     display: flex;
     justify-content: space-between;

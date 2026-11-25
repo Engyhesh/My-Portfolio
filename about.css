@@ -307,6 +307,29 @@ section {
 
 
 
+.page-footer {
+    min-height: 75px;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    color: #fa8161;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.page-footer b,
+.page-footer i {
+    color: #fa8161;
+}
+
+
+
+
+
 
 @media screen and (max-width: 900px) {
 
@@ -447,20 +470,26 @@ section {
     }
 
     .profile {
-        width: 100%;
-        margin: 0;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    filter: none;
+}
 
     .profile img {
-        width: 185px;
-        height: 185px;
-        margin: 0;
-        object-fit: cover;
-        border-radius: 50%;
-    }
+    display: block;
+    width: 185px;
+    height: 185px;
+    margin: 0;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+
+    filter: drop-shadow(0 0 10px #fa8161)
+            drop-shadow(0 0 20px rgba(250, 129, 97, 0.7));
+}
 
     .quick-facts {
         width: 100%;
@@ -628,5 +657,25 @@ section {
     background: rgba(250,129,97,0.12);
     font-weight: 700;
 }
+
+.page-footer {
+        min-height: 75px;
+        padding: 20px 6%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 60px;
+        border-top: 1px solid rgba(255,255,255,.1);
+        color: #fa8161;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: .5px;
+        text-align: center;
+    }
+
+    .page-footer b,
+    .page-footer i {
+        color: #fa8161;
+    }
 }
 
