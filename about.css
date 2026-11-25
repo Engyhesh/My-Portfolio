@@ -7,13 +7,21 @@
 
 
 body {
-    background-color: #2e2b32;
+    background:
+        radial-gradient(
+            ellipse at 78% 20%,
+            rgba(190, 85, 65, 0.16),
+            transparent 45%
+        ),
+        #2e2b32;
+
     color: white;
     font-size: 16px;
+    min-height: 100vh;
+
     background-size: 100% 100%;
     background-position: center;
     background-repeat: no-repeat;
-    min-height: 100vh;
 }
 
 .nav {
@@ -400,19 +408,32 @@ section {
 
 @media screen and (max-width: 600px) {
 
-    html, body {
-        width: 100%;
+    html {
         min-height: 100%;
-        height: auto;
-        overflow-x: hidden;
-        overflow-y: auto;
+        background: #211f26;
     }
 
-    body {
-        padding-bottom: 30px;
-        background-size: cover;
-        background-position: center top;
+        body {
+        background:
+            radial-gradient(
+                ellipse at 78% 20%,
+                rgba(190, 85, 65, 0.16),
+                transparent 45%
+            ),
+            #2e2b32;
+
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
         background-attachment: fixed;
+    }
+
+    .home {
+        min-height: 100vh;
+        min-height: 100svh;
+        width: 100%;
+        overflow: hidden;
+        padding-bottom: 40px;
     }
 
     .nav {
@@ -443,7 +464,61 @@ section {
         display: none;
     }
 
+    .menu-container {
+        display: block;
+        position: relative;
+    }
 
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        background: transparent;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+.dropdown {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 210px;
+    padding: 10px;
+    background: rgba(37, 34, 43, 0.97);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    z-index: 200;
+}
+
+.dropdown.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown a {
+    text-decoration: none;
+    color: #c9c6cb;
+    padding: 13px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.dropdown a:hover {
+    color: #fa8161;
+    background: rgba(250,129,97,0.08);
+}
+
+.dropdown a.active {
+    color: #fa8161;
+    background: rgba(250,129,97,0.12);
+    font-weight: 700;
+}
 
     section {
     display: flex;
@@ -468,6 +543,7 @@ section {
         align-items: center;
         gap: 20px;
     }
+    
 
 
 }
@@ -475,10 +551,10 @@ section {
 
 @media screen and (max-width: 600px) {
     section .left .profile {
-        width: 185px;
-        height: 185px;
-        min-width: 185px;
-        min-height: 185px;
+        width: 205px;
+        height: 205px;
+        min-width: 205px;
+        min-height: 205px;
         margin: 0 auto;
         padding: 0;
         display: block;
@@ -487,8 +563,11 @@ section {
         border: none;
         background: transparent;
         flex-shrink: 0;
+
         filter: none;
         box-shadow: none;
+
+        animation: floatProfile 3.5s ease-in-out infinite;
     }
 
     section .left .profile img {
@@ -502,5 +581,15 @@ section {
         border: none;
         filter: none;
         box-shadow: none;
+    }
+}
+
+@keyframes floatProfile {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
     }
 }
