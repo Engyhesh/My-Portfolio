@@ -582,6 +582,41 @@ section {
         filter: none;
         box-shadow: none;
     }
+    .listTwo {
+    width: 100%;
+    gap: 15px;
+}
+
+.listTwo .Sec {
+    width: 100%;
+    display: flex;
+    gap: 12px;
+}
+
+.listTwo .Sec h4 {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 8px;
+    font-size: 13px;
+    text-align: center;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+.page-footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 15px 12px;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.page-footer span {
+    font-size: 9px;
+    white-space: nowrap;
+}
 }
 
 @keyframes floatProfile {
